@@ -66,10 +66,21 @@ function renderResults() {
 function setSearch(open) {
   searchPanel.hidden = !open;
   searchToggle.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('search-open',open);
+  document.querySelectorAll('body > main, body > section, body > footer, header > .head').forEach(el => el.inert = open);
   if (open) { toggleMenu(false); renderResults(); searchInput.focus(); }
+  else searchToggle.focus();
 }
 searchToggle.onclick = () => setSearch(searchPanel.hidden);
 searchInput.oninput = renderResults;
+document.querySelector('#searchClose').onclick = () => setSearch(false);
+searchPanel.addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  const focusable = [...searchPanel.querySelectorAll('button,input,a[href]')];
+  const first = focusable[0], last = focusable[focusable.length-1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
 menu.onclick = () => { setSearch(false); toggleMenu(!nav.classList.contains('open')); };
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !searchPanel.hidden) { setSearch(false); searchToggle.focus(); }

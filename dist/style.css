@@ -196,3 +196,8 @@ html:lang(es) .product h3{font-size:22px}
 .brand-strip:focus-within .brand-track{animation-play-state:paused}
 html:lang(zh) .hero-stage h1{font-size:min(5.05vw,9.6svh,90px)}
 @media(max-width:700px){html:lang(zh) .hero-stage h1{font-size:min(8.4vw,7.5svh,52px)}}
+.profile-points{padding-left:20px;color:#b6b6b6;font-size:15px;line-height:1.8;margin:22px 0}.company p+p{margin-top:16px}
+.language-control{display:inline-flex;align-items:center;position:relative;gap:6px;color:#fff}.language-symbol{font-size:17px}.language-chevron{position:absolute;right:3px;pointer-events:none;font-size:16px}
+.language-control #lang{appearance:none;background:transparent;border:0;border-radius:0;max-width:120px;padding:10px 20px 10px 4px;font-size:14px;font-weight:400;min-height:44px}.language-control #lang:hover{color:#8bb7ff}
+.search-panel[hidden]{display:none}.search-panel{position:fixed;inset:0;z-index:100;width:100%;height:100dvh;border:0;background:#101010;padding:0;overflow-y:auto}.search-content{width:min(1000px,88.4%);margin:clamp(110px,18vh,200px) auto 70px}.search-panel label{display:block;font-size:clamp(32px,5vw,72px);letter-spacing:-.04em}.search-panel input{border:0;border-bottom:1px solid #777;border-radius:0;background:transparent;color:#fff;padding:22px 0;font-size:clamp(22px,3vw,42px);margin:30px 0}.search-close{position:absolute;right:5.8%;top:25px;border:1px solid #555;border-radius:50%;width:48px;height:48px;font-size:32px;background:transparent;color:#fff}#results a{padding:24px 0;font-size:clamp(20px,2vw,30px)}body.search-open{overflow:hidden}
+@media(max-width:700px){.language-symbol{display:none}.language-control #lang{font-size:12px;max-width:100px}.search-content{margin-top:120px}}
