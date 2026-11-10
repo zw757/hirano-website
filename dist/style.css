@@ -510,3 +510,28 @@ header #nav>a[aria-current="page"]{text-decoration-thickness:3px;text-underline-
 .copy-contact:hover{border:0}
 .copy-contact:focus:not(:focus-visible){outline:none}
 .company h2{margin-bottom:24px}
+/* Native transitions preserve normal multi-page navigation and browser history. */
+@view-transition{navigation:auto}
+header{view-transition-name:hirano-header}
+header #nav>a{position:relative;transition:color .18s ease-out}
+header #nav.has-nav-indicator>a[aria-current="page"]{text-decoration:none}
+.nav-active-indicator{position:absolute;left:0;right:0;bottom:1px;height:3px;background:var(--hirano-blue);pointer-events:none;view-transition-name:hirano-nav-indicator}
+header #nav>a::before{content:"";position:absolute;left:0;right:0;bottom:1px;height:3px;background:var(--hirano-blue);transform:scaleX(0);transform-origin:left;opacity:.55;transition:transform .2s cubic-bezier(.25,1,.5,1)}
+header #nav>a:not([aria-current="page"]):is(:hover,:focus-visible)::before{transform:scaleX(1)}
+::view-transition-group(root){animation-duration:240ms;animation-timing-function:cubic-bezier(.25,1,.5,1)}
+::view-transition-old(root){animation:hirano-page-out 180ms ease-out both}
+::view-transition-new(root){animation:hirano-page-in 240ms ease-out both}
+::view-transition-group(hirano-header){z-index:2;animation-duration:240ms}
+::view-transition-old(hirano-header){animation:none;opacity:0}
+::view-transition-new(hirano-header){animation:none;mix-blend-mode:normal}
+::view-transition-group(hirano-nav-indicator){z-index:3;animation-duration:320ms;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(hirano-nav-indicator){animation:none;opacity:0}
+::view-transition-new(hirano-nav-indicator){animation:none;mix-blend-mode:normal;height:100%}
+@keyframes hirano-page-out{to{opacity:0}}
+@keyframes hirano-page-in{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){.nav-active-indicator{right:auto;width:24px}}
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+ header #nav>a,header #nav>a::before{transition:none}
+}

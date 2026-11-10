@@ -223,3 +223,19 @@ document.querySelectorAll('.products .product').forEach(card => {
 addEventListener('blur',hideProductCursor);
 addEventListener('scroll',hideProductCursor,{passive:true});
 productCursorMedia.addEventListener('change',hideProductCursor);
+
+// One shared underline moves between the active links during page navigation.
+function mountNavIndicator() {
+ const primaryNav = document.querySelector('header #nav');
+ if (!primaryNav) return;
+ primaryNav.querySelectorAll('.nav-active-indicator').forEach(marker => marker.remove());
+ const activeLink = primaryNav.querySelector('a[aria-current="page"]');
+ if (!activeLink) return;
+ const marker = document.createElement('span');
+ marker.className = 'nav-active-indicator';
+ marker.setAttribute('aria-hidden', 'true');
+ activeLink.append(marker);
+ primaryNav.classList.add('has-nav-indicator');
+}
+mountNavIndicator();
+document.addEventListener('hirano:languagechange', mountNavIndicator);

@@ -25,3 +25,7 @@ The four product routes use the original Hirano product pages as their content s
 Products and Contact FAQs focus on retrofit assessment, charger compatibility, shift planning, environmental requirements, comparable quotations, pilots, and commercial terms. They do not promise a warranty period, sample availability, delivery time, or local service coverage. General compatibility guidance was checked against Toyota's electric forklift FAQ and Hyster's lithium-ion battery/charger FAQ (2026-11-10). `npm run build:faq` versions the bundle in both HTML pages so returning visitors receive updated copy.
 
 After changes to shared styles, scripts, or SVG assets, run `node scripts/version-site-assets.mjs` before publication to refresh HTML asset fingerprints.
+
+### Navigation motion
+
+Shared CSS opts same-origin pages into native cross-document view transitions. The header and one active-link marker have unique transition names; content crossfades over 240 ms and the 3 px Hirano-blue indicator moves over 320 ms. Links keep native history, anchors, and modifier-click behavior. Unsupported browsers retain ordinary navigation. `prefers-reduced-motion` disables transitions. The marker is rebuilt after a language change.
