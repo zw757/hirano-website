@@ -25,26 +25,28 @@
       "image": "assets/news-university-hirano.jpg"
     },
     {
-      "date": "2026-01-28",
-      "url": "https://www.shqp.gov.cn/econ/econ/upload/202602/0211_164255_720.pdf",
+      "date": "2024-03-07",
+      "url": "https://cn.highstar.com/companynews/269",
       "title": [
-        "Qingpu support for battery assembly upgrades",
-        "电池模组装配线技改获青浦区支持",
-        "電池組立ラインの改修に青浦区が支援",
-        "Apoyo de Qingpu a la modernización del montaje"
+        "Sodium-ion battery packs tested in concept forklifts",
+        "钠离子电池组开展概念叉车应用验证",
+        "コンセプトフォークリフトでナトリウムイオン電池を検証",
+        "Baterías de ion-sodio a prueba en carretillas conceptuales"
       ],
       "copy": [
-        "Qingpu’s funding notice lists Hirano’s new-energy battery module assembly upgrade, with RMB 480,000 allocated under its 2025 technical-upgrade programme.",
-        "青浦区2025年度技改专项扶持资金拨付通知列入平野新能源电池模组装配线技改项目，扶持金额48万元。",
-        "青浦区の2025年度技術改修支援に、平野の新エネルギー電池モジュール組立ライン改修が採択。支援額は48万元です。",
-        "La notificación de Qingpu incluye la modernización de la línea de módulos de batería de Hirano, con 480.000 RMB asignados al programa de mejora tecnológica de 2025."
+        "Highstar reported that its sodium-ion cells and Hirano-developed battery packs were undergoing validation in Komatsu’s 1.5-tonne concept electric forklift project.",
+        "海四达报道，其钠离子电芯与平野开发的电池组，正在小松1.5吨级概念电动叉车项目中开展应用验证。",
+        "海四達は、自社のナトリウムイオン電池セルと平野開発の電池パックが、小松の1.5トン級コンセプト電動フォークリフトで検証中と発表しました。",
+        "Highstar informó de la validación de sus celdas de ion-sodio y de baterías desarrolladas por Hirano en un proyecto de carretilla eléctrica conceptual Komatsu de 1,5 toneladas."
       ],
       "source": [
-        "Qingpu Economic Commission · PDF",
-        "青浦区经济委员会 · PDF",
-        "青浦区経済委員会 · PDF",
-        "Comisión Económica de Qingpu · PDF"
-      ]
+        "Highstar · concept image",
+        "海四达 · 概念图",
+        "海四達 · コンセプト画像",
+        "Highstar · imagen conceptual"
+      ],
+      "image": "assets/news-sodium-forklift.png",
+      "imageAlt": "Concept electric forklifts pictured in Highstar’s article"
     },
     {
       "date": "2024-05-13",
@@ -69,5 +71,6 @@
       ]
     }
   ],
+  "additionalPhotoCredit": "Highstar concept image, republished at https://news.cnpowder.com.cn/75672.html; asset https://img2.cnpowder.com.cn/img/daily/2024/03/09/083455_294306_newsimg_news.png",
   "photoCredit": "School of Mechanical and Automotive Engineering, Shanghai University of Engineering Science. Photo from the linked 2026-10-16 report."
 }
