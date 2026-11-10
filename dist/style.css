@@ -201,41 +201,6 @@ html:lang(zh) .hero-stage h1{font-size:min(5.05vw,9.6svh,90px)}
 .language-control #lang{appearance:none;background:transparent;border:0;border-radius:0;max-width:120px;padding:10px 20px 10px 4px;font-size:14px;font-weight:400;min-height:44px}.language-control #lang:hover{color:#8bb7ff}
 .search-panel[hidden]{display:none}.search-panel{position:fixed;inset:0;z-index:100;width:100%;height:100dvh;border:0;background:#101010;padding:0;overflow-y:auto}.search-content{width:min(1000px,88.4%);margin:clamp(110px,18vh,200px) auto 70px}.search-panel label{display:block;font-size:clamp(32px,5vw,72px);letter-spacing:-.04em}.search-panel input{border:0;border-bottom:1px solid #777;border-radius:0;background:transparent;color:#fff;padding:22px 0;font-size:clamp(22px,3vw,42px);margin:30px 0}.search-close{position:absolute;right:5.8%;top:25px;border:1px solid #555;border-radius:50%;width:48px;height:48px;font-size:32px;background:transparent;color:#fff}#results a{padding:24px 0;font-size:clamp(20px,2vw,30px)}body.search-open{overflow:hidden}
 @media(max-width:700px){.language-symbol{display:none}.language-control #lang{font-size:12px;max-width:100px}.search-content{margin-top:120px}}
-/* Magnifying dock, adapted from Bencho (MIT): bencho.dev/licence.
-   Tokens stay local so the dock cannot change the site's ink or surfaces. */
-@media(min-width:701px){
-  #nav.gdock{
-    --dock-pane:rgba(255,255,255,.055);
-    --dock-ink:var(--paper);
-    position:relative;display:inline-flex;align-items:flex-end;gap:2px;
-    padding:5px 9px;border-radius:28px;background:var(--dock-pane);
-    color:var(--dock-ink);isolation:isolate;touch-action:pan-y;
-    -webkit-backdrop-filter:blur(12px) saturate(150%);
-    backdrop-filter:blur(12px) saturate(150%);
-    box-shadow:inset 0 1px 0 #ffffff12,0 10px 30px #00000020;
-  }
-  /* The rim catches light unevenly: the pane has thickness,
-     rather than a flat grey border around another rectangle. */
-  #nav.gdock::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(142deg,#ffffff26,#ffffff04 40%,#ffffff08 75%,#ffffff16);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-  #nav .gdock-item{position:relative;display:grid;place-items:center;min-height:44px;padding:0 22px;opacity:.58;transition:opacity 220ms ease;white-space:nowrap}
-  /* no tile behind the text: scaling a translucent rectangle over
-     glass is what made this look cheap. The label scales instead. */
-  #nav .gdock-glyph{display:block;transform:translateY(var(--dock-y,0px)) scale(var(--dock-scale,1));transform-origin:center bottom;transition:transform 420ms cubic-bezier(.24,1.34,.38,1)}
-  /* the magnification lives on the label, so the active dot keeps
-     its own size and its own distance from the bar */
-  #nav .gdock-item[aria-current="page"]{text-decoration:none;opacity:1}
-  #nav .gdock-item[data-near="1"]{opacity:.78}
-  #nav .gdock-item[data-near="0"]{opacity:1}
-  #nav .gdock-item:hover{color:var(--dock-ink)}
-  /* the running dot, the only persistent mark in the dock */
-  #nav .gdock-dot{position:absolute;left:50%;bottom:4px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:var(--blue);opacity:0;transform:scale(.4);transition:opacity 220ms ease,transform 420ms cubic-bezier(.24,1.34,.38,1)}
-  #nav .gdock-item[aria-current="page"] .gdock-dot{opacity:1;transform:scale(1)}
-  #nav .gdock-item:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:18px}
-}
-@media(min-width:701px) and (max-width:1100px){#nav .gdock-item{font-size:14px;padding-inline:14px}.head{gap:12px}}
-@media(min-width:701px) and (max-width:850px){.head .logo{width:125px}#nav .gdock-item{font-size:13px;padding-inline:11px}.language-control #lang{max-width:90px;font-size:12px}.language-symbol{display:none}}
-@media(max-width:700px){#nav .gdock-glyph{transform:none}#nav .gdock-dot{display:none}}
-@media(prefers-reduced-motion:reduce){#nav .gdock-glyph{transform:none!important;transition:none}}
 .faq-section{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:clamp(60px,8vw,120px) 0;border-top:1px solid var(--line);align-items:start}
 .faq-section h2{margin-top:14px}.faq-heading{position:sticky;top:calc(var(--header-height) + 35px)}
 .faq-section [data-slot="faq"]{max-width:none}
