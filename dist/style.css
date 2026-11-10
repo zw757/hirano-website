@@ -61,8 +61,8 @@ footer { background:#181818; border-top:1px solid var(--line); }
   .headtools { gap:4px; }
   .headtools button { min-width:36px; }
   #menu { display:block; }
-  nav { display:none; position:absolute; inset:72px 0 auto; background:#161616; padding:18px 5.8%; border-bottom:1px solid #444; }
-  nav.open { display:grid; gap:8px; }
+  header #nav { display:none; position:absolute; inset:72px 0 auto; background:#161616; padding:18px 5.8%; border-bottom:1px solid #444; }
+  header #nav.open { display:grid; gap:8px; }
 
   .stats { grid-template-columns:1fr 1fr; gap:25px 0; padding:30px 0; }
   .stats div:nth-child(3) { border:0; padding-left:0; }
@@ -107,7 +107,7 @@ h1 { align-self: center; font-size: min(5.38vw, 10.3svh, 96px); font-weight: 600
 .product p { margin-bottom: 0; }
 .product:is(:hover,:focus-visible) { border-color: var(--hirano-blue); transform: translateY(-4px); box-shadow: 0 8px 20px #13283c15; }
 @media(max-width:700px) {
-  nav { top: var(--header-height); }
+  header #nav { top: var(--header-height); }
   .hero-stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr) auto; gap: clamp(8px, 2svh, 20px); padding: 2svh 5.8% 3svh; }
   h1 { font-size: min(9.2vw, 8.2svh, 56px); }
   .hero-photos { grid-column: 1; grid-row: 2; object-position: center; }

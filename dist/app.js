@@ -5,7 +5,7 @@ const products = [
   ['Battery technology','新一代电池技术','Sodium-ion cells, semi-solid batteries and liquid cooling.','钠离子、半固态电池与液冷电池技术。','technology-cutout.webp','NewTechnology.html']
 ];
 const grid = document.querySelector('#productGrid');
-if (grid) grid.innerHTML = products.map(([name,zh,copy,translation,img,link],index) => `<a class="product" href="http://www.hirano.com.cn/${link}"><div class="product-heading"><h3 data-zh="${zh}">${name}</h3><span class="product-number" aria-hidden="true">${String(index+1).padStart(2,"0")}</span></div><div class="product-visual"><img class="product-illustration" loading="lazy" alt="" src="assets/illustration-${["lithium","charger","storage","technology"][index]}.svg"><img class="product-photo" loading="lazy" alt="" src="assets/${img}"></div><div class="product-copy"><p data-zh="${translation}">${copy}</p></div></a>`).join('');
+if (grid) grid.innerHTML = products.map(([name,zh,copy,translation,img,link],index) => `<a class="product" href="${link}"><div class="product-heading"><h3 data-zh="${zh}">${name}</h3><span class="product-number" aria-hidden="true">${String(index+1).padStart(2,"0")}</span></div><div class="product-visual"><img class="product-illustration" loading="lazy" alt="" src="assets/illustration-${["lithium","charger","storage","technology"][index]}.svg"><img class="product-photo" loading="lazy" alt="" src="assets/${img}"></div><div class="product-copy"><p data-zh="${translation}">${copy}</p></div></a>`).join('');
 const bilingual = [...document.querySelectorAll('[data-zh]')];
 bilingual.forEach(el => el.dataset.en = el.innerHTML);
 const lang = document.querySelector('#lang');
@@ -69,7 +69,7 @@ function renderResults() {
   for (const [en, zh, description, translation, , page] of products) {
     if (![en, zh, description, translation, translated(zh,en), translated(translation,description)].join(' ').toLowerCase().includes(query)) continue;
     const link = document.createElement('a');
-    link.href = 'http://www.hirano.com.cn/' + page;
+    link.href = page;
     link.textContent = translated(zh, en) + '';
     results.append(link);
   }
@@ -183,6 +183,8 @@ document.querySelectorAll('[data-technical-diagram]').forEach(diagram => {
 const interestRoot = document.querySelector('.product-dropdown');
 if (interestRoot) {
  const input = document.querySelector('#productInterest');
+ const requestedProduct = {battery:'Industrial batteries',chargers:'Fast chargers',EnergyStorage:'Energy storage',NewTechnology:'Other'}[new URLSearchParams(location.search).get('product')];
+ if (requestedProduct) input.value = requestedProduct;
  const interestDropdown = new SiteDropdown({
   root: interestRoot, trigger: document.querySelector('#productInterestTrigger'),
   panel: document.querySelector('#productInterestMenu'),
