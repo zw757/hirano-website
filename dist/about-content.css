@@ -13,8 +13,8 @@
 .history-heading{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:64px}
 .history-heading h2{margin:0}
 .history-range{color:#858585;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.history-scroll{position:relative;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--hirano-blue) #252525;cursor:grab;padding:6px 0 30px}
-.history-scroll::-webkit-scrollbar{height:4px}.history-scroll::-webkit-scrollbar-track{background:#252525}.history-scroll::-webkit-scrollbar-thumb{background:var(--hirano-blue);border-radius:4px}
+.history-scroll{position:relative;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab;--history-fade:clamp(20px,3vw,48px);padding:6px var(--history-fade) 30px;scroll-padding-inline:var(--history-fade);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--history-fade),#000 calc(100% - var(--history-fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--history-fade),#000 calc(100% - var(--history-fade)),transparent)}
+.history-scroll::-webkit-scrollbar{display:none;width:0;height:0}
 .history-milestones{display:flex;position:relative;width:max-content;list-style:none;padding:0;margin:0}
 .history-milestones li{position:relative;width:clamp(280px,26vw,420px);flex-shrink:0;scroll-snap-align:start;padding:0}
 .history-date{display:inline-flex;align-items:center;justify-content:center;border:1px solid #555;border-radius:999px;background:#101010;color:#b6b6b6;font:inherit;font-size:14px;line-height:1;padding:12px 20px;transition:color .2s,border-color .2s,background .2s}
