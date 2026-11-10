@@ -368,3 +368,18 @@ html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [
 .products .product-visual .product-illustration{mix-blend-mode:normal}
 .products .product-visual .product-photo{mix-blend-mode:normal}
 .products .product:is(:hover,:focus-visible){border-color:#589aff;box-shadow:0 12px 28px #0003}
+/* Product cards share the same material and hierarchy as the technical panels. */
+.products .product{background:#141414;border:1px solid #303030;border-radius:20px;box-shadow:none}
+.product-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:25px 24px 0;min-height:90px}
+.product-heading h3{color:var(--paper);font-size:clamp(21px,1.8vw,30px);font-weight:500;line-height:1.12;letter-spacing:-.035em;max-width:14ch}
+.product-heading .product-number{margin:0;color:#747474;font-size:30px;line-height:1;letter-spacing:-.06em;flex-shrink:0}
+.products .product-visual{height:240px;background:#141414;border-radius:0;margin-top:8px}
+.products .product .product-visual .product-illustration{padding:14px 12px 18px}
+.products .product-copy{background:transparent;border-radius:0;margin:0 24px;padding:20px 0 54px;min-height:140px;border-top:1px solid #353535}
+.products .product-copy p{color:#b6b6b6;font-size:14px;line-height:1.6;max-width:30ch;margin:0}
+.products .product-arrow{right:0;bottom:17px;border-color:#ffffff35;color:#8bb7ff;width:27px;height:27px;font-size:17px}
+.products .product:is(:hover,:focus-visible){border-color:#617486;box-shadow:none;transform:translateY(-4px)}
+.products .product:is(:hover,:focus-visible) .product-arrow{background:#589aff20;color:#8bb7ff;border-color:#589aff}
+@media(max-width:1100px){.product-heading{padding:22px 18px 0;gap:10px;min-height:92px}.product-heading h3{font-size:22px}.product-heading .product-number{font-size:25px}.products .product-visual{height:200px}.products .product-copy{margin-inline:18px}}
+@media(max-width:700px){.product-heading{padding:20px 16px 0;min-height:90px}.product-heading h3{font-size:20px}.product-heading .product-number{font-size:23px}.products .product-visual{height:175px}.products .product-copy{margin-inline:16px;padding-top:16px;min-height:155px}.products .product-copy p{font-size:13px}}
+@media(max-width:380px){.products .product-visual{height:240px}.product-heading{min-height:0;padding-bottom:10px}.products .product-copy{min-height:125px}}
