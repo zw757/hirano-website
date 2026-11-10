@@ -196,3 +196,28 @@ if (interestRoot) {
   requestAnimationFrame(()=>{input.value='Industrial batteries';interestDropdown.refresh(input.value);});
  });
 }
+const productCursorMedia = matchMedia('(hover: hover) and (pointer: fine)');
+const productCursor = document.createElement('span');
+productCursor.className = 'product-view-cursor';
+productCursor.setAttribute('aria-hidden','true');
+document.body.append(productCursor);
+function updateProductCursorText() {
+ productCursor.textContent = {en:'View more',zh:'了解更多',ja:'詳しく見る',es:'Ver más'}[currentLanguage];
+}
+updateProductCursorText();
+document.addEventListener('hirano:languagechange',updateProductCursorText);
+function hideProductCursor() { productCursor.dataset.visible = 'false'; }
+document.querySelectorAll('.products .product').forEach(card => {
+ card.addEventListener('pointermove', event => {
+  if (!productCursorMedia.matches || event.pointerType !== 'mouse') return;
+  productCursor.style.left = event.clientX + 'px';
+  productCursor.style.top = event.clientY + 'px';
+  productCursor.dataset.visible = 'true';
+ });
+ card.addEventListener('pointerleave',hideProductCursor);
+ card.addEventListener('pointercancel',hideProductCursor);
+ card.addEventListener('click',hideProductCursor);
+});
+addEventListener('blur',hideProductCursor);
+addEventListener('scroll',hideProductCursor,{passive:true});
+productCursorMedia.addEventListener('change',hideProductCursor);
