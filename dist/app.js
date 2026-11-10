@@ -31,6 +31,7 @@ function setLanguage(value) {
   const title = document.querySelector('.interior h1') || document.querySelector('.hero-stage h1');
   if (title) document.title = title.textContent.trim().replace(/\s+/g,' ') + ' | Hirano';
   renderResults();
+  document.dispatchEvent(new Event('hirano:languagechange'));
 }
 lang.onchange = () => setLanguage(lang.value);
 const nav = document.querySelector('#nav');

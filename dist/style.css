@@ -236,3 +236,12 @@ html:lang(zh) .hero-stage h1{font-size:min(5.05vw,9.6svh,90px)}
 @media(min-width:701px) and (max-width:850px){.head .logo{width:125px}#nav .gdock-item{font-size:13px;padding-inline:11px}.language-control #lang{max-width:90px;font-size:12px}.language-symbol{display:none}}
 @media(max-width:700px){#nav .gdock-glyph{transform:none}#nav .gdock-dot{display:none}}
 @media(prefers-reduced-motion:reduce){#nav .gdock-glyph{transform:none!important;transition:none}}
+.faq-section{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding:clamp(60px,8vw,120px) 0;border-top:1px solid var(--line);align-items:start}
+.faq-section h2{margin-top:14px}.faq-heading{position:sticky;top:calc(var(--header-height) + 35px)}
+.faq-section [data-slot="faq"]{max-width:none}
+.faq-section [data-slot="faq-question"]{border:0;font:inherit;font-size:16px;line-height:1.5}
+.faq-section [data-slot="faq-answer"]{font-size:15px;line-height:1.65}
+.faq-avatar{font-size:17px;font-weight:700;color:#8bb7ff}
+.faq-credit{font-size:11px;color:#909090;margin-top:22px;text-align:right}.faq-credit a{text-decoration:underline;text-underline-offset:3px}
+html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [data-slot="faq-answer"]{line-height:1.9}
+@media(max-width:700px){.faq-section{grid-template-columns:1fr;gap:32px}.faq-heading{position:static}}

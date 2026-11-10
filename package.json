@@ -1,0 +1,19 @@
+{
+  "name": "hirano-site",
+  "private": true,
+  "scripts": {
+    "build:faq": "esbuild src/faq-entry.tsx --bundle --minify --format=iife --outfile=dist/components/faq.js --jsx=automatic && tailwindcss -i src/faq.css -o dist/components/faq.css --minify"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "motion": "^12.0.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/cli": "^4.0.0"
+  }
+}
