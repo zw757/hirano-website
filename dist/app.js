@@ -17,7 +17,7 @@ function setLanguage(value) {
   currentLanguage = ['en','zh','ja','es'].includes(value) ? value : 'en';
   document.documentElement.lang = currentLanguage === 'zh' ? 'zh-CN' : currentLanguage;
   lang.value = currentLanguage;
-  bilingual.forEach(el => { el.innerHTML = translated(el.dataset.zh, el.dataset.en); });
+  bilingual.forEach(el => { el.innerHTML = currentLanguage === "zh" ? el.dataset.zh : translated(el.dataset.copyKey || el.dataset.zh, el.dataset.en); });
   try { localStorage.setItem('hirano-language', currentLanguage); } catch {}
   const labels = {
     en: ['Search products','Toggle navigation','Language'],
@@ -82,6 +82,7 @@ const track = document.querySelector('.brand-track');
 if (track) {
 const repeatedLogos = track.firstElementChild.cloneNode(true);
 repeatedLogos.setAttribute('aria-hidden', 'true');
+repeatedLogos.querySelectorAll('a').forEach(link => link.tabIndex = -1);
 track.append(repeatedLogos);
 }
 try { setLanguage(localStorage.getItem('hirano-language') || 'en'); } catch { setLanguage('en'); }

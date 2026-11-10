@@ -190,3 +190,9 @@ html:lang(es) .hero-stage h1{font-size:min(4.4vw,8.8svh,80px)}
 html:lang(ja) .hero-stage h1{font-size:min(4.6vw,9svh,82px)}
 html:lang(es) .product h3{font-size:22px}
 @media(max-width:700px){#lang{max-width:92px;padding:8px 4px;font-size:12px}.head{gap:6px}.logo{width:105px}html:lang(es) .hero-stage h1,html:lang(ja) .hero-stage h1{font-size:min(7.7vw,7svh,48px)}}
+.mast::before{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 78%,transparent)}
+.logo-set>a{width:clamp(96px,11.6vw,205px);height:clamp(40px,8.4svh,90px);display:grid;place-items:center;border:1px solid #464646;border-radius:7px}
+.logo-set>a:hover{border-color:#8bb7ff;background:#ffffff05}
+.brand-strip:focus-within .brand-track{animation-play-state:paused}
+html:lang(zh) .hero-stage h1{font-size:min(5.05vw,9.6svh,90px)}
+@media(max-width:700px){html:lang(zh) .hero-stage h1{font-size:min(8.4vw,7.5svh,52px)}}
