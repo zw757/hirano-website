@@ -9,14 +9,30 @@ if (grid) grid.innerHTML = products.map(([name,zh,copy,translation,img,link]) =>
 const bilingual = [...document.querySelectorAll('[data-zh]')];
 bilingual.forEach(el => el.dataset.en = el.innerHTML);
 const lang = document.querySelector('#lang');
-lang.onclick = () => {
-  const chinese = document.documentElement.lang === 'en';
-  try { localStorage.setItem('hirano-language',chinese ? 'zh' : 'en'); } catch {}
-  document.documentElement.lang = chinese ? 'zh-CN' : 'en';
-  bilingual.forEach(el => el.innerHTML = chinese ? el.dataset.zh : el.dataset.en);
+let currentLanguage = 'en';
+function translated(zh, en) {
+  return currentLanguage === 'zh' ? zh : translations[zh]?.[currentLanguage] || en;
+}
+function setLanguage(value) {
+  currentLanguage = ['en','zh','ja','es'].includes(value) ? value : 'en';
+  document.documentElement.lang = currentLanguage === 'zh' ? 'zh-CN' : currentLanguage;
+  lang.value = currentLanguage;
+  bilingual.forEach(el => { el.innerHTML = translated(el.dataset.zh, el.dataset.en); });
+  try { localStorage.setItem('hirano-language', currentLanguage); } catch {}
+  const labels = {
+    en: ['Search products','Toggle navigation','Language'],
+    zh: ['搜索产品','展开导航','语言'],
+    ja: ['製品を検索','ナビゲーションを開く','言語'],
+    es: ['Buscar productos','Abrir navegación','Idioma']
+  }[currentLanguage];
+  document.querySelector('#searchToggle').setAttribute('aria-label', labels[0]);
+  document.querySelector('#menu').setAttribute('aria-label', labels[1]);
+  lang.setAttribute('aria-label', labels[2]);
+  const title = document.querySelector('.interior h1') || document.querySelector('.hero-stage h1');
+  if (title) document.title = title.textContent.trim().replace(/\s+/g,' ') + ' | Hirano';
   renderResults();
-  lang.setAttribute('aria-label', chinese ? 'Switch to English' : 'Switch to Chinese');
-};
+}
+lang.onchange = () => setLanguage(lang.value);
 const nav = document.querySelector('#nav');
 const menu = document.querySelector('#menu');
 function toggleMenu(open) {
@@ -39,13 +55,13 @@ function renderResults() {
   const query = searchInput.value.trim().toLowerCase();
   results.replaceChildren();
   for (const [en, zh, description, translation, , page] of products) {
-    if (![en, zh, description, translation].join(' ').toLowerCase().includes(query)) continue;
+    if (![en, zh, description, translation, translated(zh,en), translated(translation,description)].join(' ').toLowerCase().includes(query)) continue;
     const link = document.createElement('a');
     link.href = 'http://www.hirano.com.cn/' + page;
-    link.textContent = (chinese ? zh : en) + ' ↗';
+    link.textContent = translated(zh, en) + ' ↗';
     results.append(link);
   }
-  if (!results.children.length) results.textContent = chinese ? '未找到相关产品' : 'No matching products';
+  if (!results.children.length) results.textContent = ({zh:'未找到相关产品',ja:'該当する製品が見つかりません',es:'No se encontraron productos'})[currentLanguage] || 'No matching products';
 }
 function setSearch(open) {
   searchPanel.hidden = !open;
@@ -68,7 +84,7 @@ const repeatedLogos = track.firstElementChild.cloneNode(true);
 repeatedLogos.setAttribute('aria-hidden', 'true');
 track.append(repeatedLogos);
 }
-try { if(localStorage.getItem('hirano-language')==='zh') lang.click(); } catch {}
+try { setLanguage(localStorage.getItem('hirano-language') || 'en'); } catch { setLanguage('en'); }
 const enquiryForm = document.querySelector('#enquiryForm');
 if (enquiryForm) enquiryForm.addEventListener('submit', event => {
   event.preventDefault();
@@ -77,5 +93,5 @@ if (enquiryForm) enquiryForm.addEventListener('submit', event => {
   const subject = 'Website enquiry: ' + data.get('product');
   const body = 'Name: ' + data.get('name') + '\nCompany: ' + data.get('company') + '\nEmail: ' + data.get('email') + '\nProduct: ' + data.get('product') + '\n\n' + data.get('message');
   location.href = 'mailto:hirano@hirano.com.cn?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  document.querySelector('#enquiryStatus').textContent = document.documentElement.lang === 'zh-CN' ? '请在邮件应用中发送您的咨询。如草稿未打开，请直接发邮件至 hirano@hirano.com.cn。' : 'Send your enquiry in your email app. If no draft opens, email hirano@hirano.com.cn directly.';
+  document.querySelector('#enquiryStatus').textContent = ({zh:'请在邮件应用中发送您的咨询。如草稿未打开，请直接发邮件至 hirano@hirano.com.cn。',ja:'メールアプリから送信してください。下書きが開かない場合は hirano@hirano.com.cn へ直接ご連絡ください。',es:'Envíe su consulta desde su aplicación de correo. Si no se abre el borrador, escriba a hirano@hirano.com.cn.'})[currentLanguage] || 'Send your enquiry in your email app. If no draft opens, email hirano@hirano.com.cn directly.';
 });
