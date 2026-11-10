@@ -550,3 +550,22 @@ header #nav>a:not([aria-current="page"]):is(:hover,:focus-visible)::before{trans
 .logo-set>a:hover:not(:focus-visible){outline:none;border-color:#464646}
 @media(prefers-reduced-motion:reduce){.company-cta{transition:none}.company-cta:hover,.company-cta:active{transform:none}}
 
+
+/* Shared primary actions use a flat rectangle with subtly rounded corners. */
+.company-cta,.message-section .company-cta{
+ border:1px solid transparent;border-radius:6px;padding:12px 24px;min-height:46px;
+ gap:10px;background:var(--hirano-blue);color:#fff;font-size:15px;font-weight:500;
+ line-height:1.35;letter-spacing:0;box-shadow:none;filter:none;transform:none;
+ transition:background-color .18s ease,border-color .18s ease;
+}
+.company-cta b{font-weight:inherit}
+.company-cta:hover,.message-section .company-cta:hover{
+ background:color-mix(in srgb,var(--hirano-blue) 88%,white);
+ border-color:rgb(255 255 255 / .18);box-shadow:none;filter:none;transform:none;
+}
+.company-cta:active,.message-section .company-cta:active{
+ background:color-mix(in srgb,var(--hirano-blue) 88%,black);box-shadow:none;transform:none;
+}
+.company-cta:focus-visible{outline:2px solid var(--hirano-blue-text);outline-offset:4px}
+.company-cta:disabled,.company-cta[aria-disabled="true"]{opacity:.5;cursor:default;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.company-cta,.message-section .company-cta{transition:none}}
