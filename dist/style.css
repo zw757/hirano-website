@@ -276,3 +276,5 @@ html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [
  .org-company{min-height:0;padding:20px;text-align:left}
  .org-roles{padding:20px}
 }
+/* Give the homepage hero and the following figures room to breathe. */
+.mast + main > .stats{padding-top:clamp(64px,6vw,110px)}
