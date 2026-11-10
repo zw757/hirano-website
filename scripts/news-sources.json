@@ -25,28 +25,26 @@
       "image": "assets/news-university-hirano.jpg"
     },
     {
-      "date": "2024-03-07",
-      "url": "https://cn.highstar.com/companynews/269",
+      "date": "2024-09-13",
+      "url": "https://m.yunnan.cn/system/2024/09/13/033229239.shtml",
       "title": [
-        "Sodium-ion battery packs tested in concept forklifts",
-        "钠离子电池组开展概念叉车应用验证",
-        "コンセプトフォークリフトでナトリウムイオン電池を検証",
-        "Baterías de ion-sodio a prueba en carretillas conceptuales"
+        "Hainan Hirano rolls out its first value-added vehicles",
+        "海南平野首批特种车辆加工增值产品下线",
+        "海南平野、加工付加価値車両の初出荷",
+        "Hainan Hirano presenta sus primeros vehículos de valor añadido"
       ],
       "copy": [
-        "Highstar reported that its sodium-ion cells and Hirano-developed battery packs were undergoing validation in Komatsu’s 1.5-tonne concept electric forklift project.",
-        "海四达报道，其钠离子电芯与平野开发的电池组，正在小松1.5吨级概念电动叉车项目中开展应用验证。",
-        "海四達は、自社のナトリウムイオン電池セルと平野開発の電池パックが、小松の1.5トン級コンセプト電動フォークリフトで検証中と発表しました。",
-        "Highstar informó de la validación de sus celdas de ion-sodio y de baterías desarrolladas por Hirano en un proyecto de carretilla eléctrica conceptual Komatsu de 1,5 toneladas."
+        "Hainan Hirano’s first value-added special vehicles rolled out in Haikou. The report describes collaboration with Toyota Industrial Vehicles Shanghai and the integration of Hirano’s own battery systems.",
+        "海南平野首批特种车辆加工增值产品在海口下线。报道介绍了与丰田产业车辆（上海）的合作，以及自主研发动力电池系统的装配应用。",
+        "海南平野の初の加工付加価値特種車両が海口でラインオフ。報道では豊田産業車両（上海）との協業と、自社開発の動力電池システムの搭載を紹介しています。",
+        "Los primeros vehículos especiales con procesamiento de valor añadido de Hainan Hirano salieron de producción en Haikou, en colaboración con Toyota Industrial Vehicles Shanghai e integrando baterías propias de Hirano."
       ],
       "source": [
-        "Highstar · concept image",
-        "海四达 · 概念图",
-        "海四達 · コンセプト画像",
-        "Highstar · imagen conceptual"
-      ],
-      "image": "assets/news-sodium-forklift.png",
-      "imageAlt": "Concept electric forklifts pictured in Highstar’s article"
+        "Yunnan.cn / Nanhai Net",
+        "云南网／南海网",
+        "雲南網／南海網",
+        "Yunnan.cn / Nanhai Net"
+      ]
     },
     {
       "date": "2024-05-13",
@@ -71,6 +69,6 @@
       ]
     }
   ],
-  "additionalPhotoCredit": "Highstar concept image, republished at https://news.cnpowder.com.cn/75672.html; asset https://img2.cnpowder.com.cn/img/daily/2024/03/09/083455_294306_newsimg_news.png",
+  "imageNote": "Yunnan article photographs could not be downloaded (403). The replacement card intentionally uses text only.",
   "photoCredit": "School of Mechanical and Automotive Engineering, Shanghai University of Engineering Science. Photo from the linked 2026-10-16 report."
 }
