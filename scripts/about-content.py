@@ -33,14 +33,11 @@ eras=[('2001–2011',[
 ('2022-09','2022.09',('Komatsu battery production','小松配套锂电池量产','小松向け電池を量産','Producción para Komatsu'),('Lithium battery production begins for Komatsu forklifts and excavators.','配套小松叉车与挖掘机的锂电池产品量产。','小松のフォークリフト・掘削機向けリチウム電池を量産。','Comienza la producción de baterías de litio para carretillas y excavadoras Komatsu.')),
 ('2023-03','2023.03',('CONEXPO appearance','亮相 CONEXPO','CONEXPOに出展','Presencia en CONEXPO'),('A Komatsu excavator charging solution is shown at CONEXPO-CON/AGG in the United States.','小松配套挖掘机充电设备亮相美国 CONEXPO-CON/AGG 展会。','小松掘削機向け充電設備を米国のCONEXPO-CON/AGGで展示。','Una solución de carga para excavadoras Komatsu se presenta en CONEXPO-CON/AGG, Estados Unidos.')),
 ('2024-02','2024.02',('Overseas service network','拓展海外服务网络','海外サービス網を拡大','Red de servicio internacional'),('Sales and after-sales outlets are established in Thailand, Vietnam, Mexico, and other markets.','在泰国、越南、墨西哥等地设立销售与售后网点。','タイ、ベトナム、メキシコなどに販売・アフターサービス拠点を設置。','Se establecen puntos de venta y posventa en Tailandia, Vietnam, México y otros mercados.'))])]
-history='<section class="company-history wrap" id="history"><div class="history-heading">'+t('Company history','发展历程','会社の歩み','Nuestra historia',tag='h2')+'<div class="history-tabs" role="tablist" aria-label="Company history periods">'
-for i,(label,_) in enumerate(eras):history+=f'<button type="button" id="history-tab-{i}" role="tab" aria-selected="{str(i==0).lower()}" aria-controls="history-panel-{i}" tabindex="{0 if i==0 else -1}">{label}</button>'
-history+='</div></div>'
-for i,(_,events) in enumerate(eras):
- history+=f'<div id="history-panel-{i}" class="history-panel" role="tabpanel" aria-labelledby="history-tab-{i}" tabindex="0"'+(' hidden' if i else '')+'><ol class="history-milestones">'
- for date,label,title,copy in events:history+='<li><time datetime="'+date+'">'+label+'</time><span class="history-node" aria-hidden="true"></span>'+t(*title,tag='h3')+t(*copy,tag='p')+'</li>'
- history+='</ol></div>'
-history+='</section>'
+history='<section class="company-history wrap" id="history"><div class="history-heading">'+t('Company history','发展历程','会社の歩み','Nuestra historia',tag='h2',attrs='id="history-title"')+'<span class="history-range" aria-hidden="true">2001 — 2024</span></div><div class="history-scroll" tabindex="0" role="region" aria-labelledby="history-title"><ol class="history-milestones">'
+for _,events in eras:
+ for date,label,title,copy in events:
+  history+='<li><button class="history-date" type="button"'+(' aria-current="step"' if date=='2001-12' else '')+'><time datetime="'+date+'">'+label+'</time></button><span class="history-node" aria-hidden="true"></span><div class="history-event">'+t(*title,tag='h3')+t(*copy,tag='p')+'</div></li>'
+history+='</ol></div></section>'
 social='<section class="about-community wrap"><figure><img src="assets/community-support.png" loading="lazy" alt="Community education support gathering"></figure><div>'+t('Supporting education','公益助学','教育への支援','Apoyo a la educación',tag='h2')+t('The Hirano Guilan Foundation, initiated by chairman Wu Kunxiu, supports students from families facing financial hardship. Education and community support are part of Hirano’s wider social commitment.','由董事长吴坤秀先生发起的平野桂兰基金会，持续为困难家庭学生提供助学支持，以实际行动回馈社会。','呉坤秀会長が設立した平野桂蘭基金会は、経済的に困難な家庭の学生を支援。教育と地域社会への貢献に取り組んでいます。','La Fundación Hirano Guilan, impulsada por el presidente Wu Kunxiu, apoya a estudiantes de familias con dificultades económicas como parte del compromiso social de Hirano.',tag='p')+'</div></section>'
 p=R/'about.html';s=p.read_text()
 for cls in ['about-overview wrap','company-history wrap','about-community wrap']:
@@ -53,4 +50,4 @@ if 'src="about.js' not in s:s=s.replace('</body>','<script src="about.js"></scri
 p.write_text(s)
 (R/'translations.js').write_text('const translations = '+json.dumps(data,ensure_ascii=False)+';\n')
 shutil.copyfile('../reference/gbc1.png',R/'assets/community-support.png')
-print('Added concise overview, three capability rows, 12 milestones in 3 periods, and education support')
+print('Added concise overview, three capability rows, 12 horizontally scrolling milestones, and education support')
