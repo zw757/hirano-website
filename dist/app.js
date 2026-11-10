@@ -70,7 +70,7 @@ function renderResults() {
     if (![en, zh, description, translation, translated(zh,en), translated(translation,description)].join(' ').toLowerCase().includes(query)) continue;
     const link = document.createElement('a');
     link.href = 'http://www.hirano.com.cn/' + page;
-    link.textContent = translated(zh, en) + ' ↗';
+    link.textContent = translated(zh, en) + '';
     results.append(link);
   }
   if (!results.children.length) results.textContent = ({zh:'未找到相关产品',ja:'該当する製品が見つかりません',es:'No se encontraron productos'})[currentLanguage] || 'No matching products';
