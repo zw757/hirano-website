@@ -2,7 +2,8 @@
   "name": "hirano-site",
   "private": true,
   "scripts": {
-    "build:faq": "esbuild src/faq-entry.tsx --bundle --minify --format=iife --outfile=dist/components/faq.js --jsx=automatic && tailwindcss -i src/faq.css -o dist/components/faq.css --minify"
+    "build:faq": "esbuild src/faq-entry.tsx --bundle --minify --format=iife --outfile=dist/components/faq.js --jsx=automatic && tailwindcss -i src/faq.css -o dist/components/faq.css --minify",
+    "build:footer": "esbuild src/footer-entry.tsx --bundle --minify --format=iife --outfile=dist/components/HeatMap.js --jsx=automatic"
   },
   "dependencies": {
     "react": "^19.0.0",

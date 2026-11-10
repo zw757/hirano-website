@@ -394,3 +394,10 @@ html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [
 .product-view-cursor[data-visible="true"]{opacity:1}
 @media(prefers-reduced-motion:reduce){.product-view-cursor{transition:none}}
 .technical-section + .faq-section{margin-top:clamp(60px,7vw,110px)}
+/* Bencho heat-map wordmark, adapted to the Hirano blue palette. */
+.footer-heat{width:min(100%,1000px);margin:44px auto 12px}
+.heat{position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;border-radius:12px}
+.heat-canvas{display:block}
+.heat:focus-visible{outline:2px solid #589aff;outline-offset:6px}
+footer .footer-heat + .footline{margin-top:28px}
+@media(max-width:700px){.footer-heat{margin-top:30px}}
