@@ -360,3 +360,11 @@ html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [
 @media(hover:none){.product .product-visual .product-photo{opacity:1;transform:none}.product .product-visual .product-illustration{opacity:0}}
 .product .product-visual .product-illustration{padding:12px 12px 34px}
 .product .product-visual .product-photo{padding-bottom:30px}
+/* Product showcase: dark surfaces and fine technical linework. */
+.products{background:#101010;color:var(--paper)}
+.products .product{background:#181b1e;border:1px solid #343a40}
+.products .product-visual{background:#181b1e}
+.products .product-copy{background:#0077c5}
+.products .product-visual .product-illustration{mix-blend-mode:normal}
+.products .product-visual .product-photo{mix-blend-mode:normal}
+.products .product:is(:hover,:focus-visible){border-color:#589aff;box-shadow:0 12px 28px #0003}
