@@ -69,10 +69,10 @@ for p in P:
  body+='<div class="detail-facts wrap">'+''.join('<div><span class="detail-fact-dot" aria-hidden="true"></span>'+txt(v)+'</div>' for v in p['facts'])+'</div>'
  if p.get('stages'):
   body+='<section class="detail-section wrap">'+h(('Technology stages','技术阶段','技術段階','Etapas tecnológicas'))+'<div class="detail-stage-grid">'
-  for i,(name,items) in enumerate(p['stages']):body+='<article>'+h(name,'h3')+'<ul>'+''.join('<li>'+txt(v)+'</li>' for v in items)+'</ul></article>'
+  for name,items in p['stages']:body+='<article>'+h(name,'h3')+'<ul>'+''.join('<li>'+txt(v)+'</li>' for v in items)+'</ul></article>'
   body+='</div></section>'
  body+='<section class="detail-section wrap">'+h(FEATURES)+'<div class="detail-feature-grid">'
- for i,(name,copy) in enumerate(p['features']):body+='<article>'+h(name,'h3')+para(copy)+'</article>'
+ for name,copy in p['features']:body+='<article>'+h(name,'h3')+para(copy)+'</article>'
  body+='</div></section>'
  if p.get('table_title'):
   body+='<section class="detail-section wrap" id="specifications">'+h(p['table_title'])+'<div class="detail-table-scroll" tabindex="0" role="region" aria-label="Product specifications"><table><caption class="visually-hidden">'+html.escape(title)+' specifications</caption><thead><tr>'+''.join('<th scope="col">'+txt(v)+'</th>' for v in p['headers'])+'</tr></thead><tbody>'

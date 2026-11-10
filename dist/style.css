@@ -1,4 +1,4 @@
-:root{--hirano-blue:#0077C5;--hirano-blue-rgb:0 119 197;--hirano-blue-text:color-mix(in srgb,var(--hirano-blue),white 45%);--hirano-blue-surface:color-mix(in srgb,var(--hirano-blue) 18%,#101010)}
+:root{--active-underline:3px;--hirano-blue:#0077C5;--hirano-blue-rgb:0 119 197;--hirano-blue-text:color-mix(in srgb,var(--hirano-blue),white 45%);--hirano-blue-surface:color-mix(in srgb,var(--hirano-blue) 18%,#101010)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#102435;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}b{font-weight:600}.wrap{width:min(89%,1536px);margin:auto}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:36px 0;border-bottom:1px solid #d9e0e4}.stats div{border-left:1px solid #cdd8df;padding-left:16%}.stats div:first-child{padding-left:0;border:0}.stats strong{display:block;font-size:clamp(40px,3.7vw,68px);font-weight:520;letter-spacing:-.065em;line-height:1}.stats sup{font-size:.54em;color:var(--hirano-blue);margin-left:3px;vertical-align:top}.stats span{display:block;color:#586773;font-size:14px;margin-top:10px}.company,.applications{display:grid;grid-template-columns:1fr 1.1fr;gap:9%;align-items:center;padding-block:clamp(65px,7vw,120px)}.kicker{color:var(--hirano-blue)}.kicker i{background:repeating-linear-gradient(115deg,var(--hirano-blue) 0 3px,transparent 3px 6px)}h2{font-size:clamp(34px,3.7vw,66px);font-weight:520;line-height:1.06;letter-spacing:-.055em;margin:18px 0 22px}.company p:not(.kicker),details p{color:#526574;line-height:1.65;font-size:16px}.textlink{display:inline-block;margin-top:24px;color:var(--hirano-blue)}.company img{width:100%;display:block}.company figcaption{color:#526574;font-size:12px;margin-top:9px}.products{background:#eff3f5;padding:clamp(55px,6vw,95px) 0}#productGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}.product{display:flex;flex-direction:column;padding:16px 20px 22px;background:white;border-bottom:3px solid transparent;transition:border-color .2s}.product:hover{border-color:var(--hirano-blue)}.product img{width:100%;height:160px;object-fit:contain;margin-bottom:16px}.product h3{font-size:21px;font-weight:550;letter-spacing:-.04em}.product p{color:#536673;font-size:14px;line-height:1.6;margin:10px 0 22px}.product span{margin-top:auto;color:var(--hirano-blue);font-size:14px}.applications{align-items:start}.details{border-top:1px solid #becdd5}details{border-bottom:1px solid #becdd5;padding:18px 0}summary{cursor:pointer;font-size:21px;font-weight:550;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right;color:var(--hirano-blue)}details[open] summary:after{content:"−"}details p{margin:14px 28px 4px 0}footer{background:#102635;color:#f5f9fb;padding:60px 0 26px}footer h2{max-width:700px}footer a{color:var(--hirano-blue-text)}.footline{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #ffffff38;padding-top:20px;margin-top:56px;font-size:13px;color:#b8c8d2}:focus-visible{outline:3px solid #ffb23d;outline-offset:4px}
 /* The photo panels follow the angles of the Hirano symbol. */
 :root { --ink: #101010; --paper: #f6f6f4; --line: #333; --blue: var(--hirano-blue); }
@@ -346,19 +346,14 @@ html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [
 .dropdown-chevron{flex-shrink:0;transition:transform .18s}
 .dropdown-trigger[aria-expanded="true"] .dropdown-chevron{transform:rotate(180deg)}
 .product-dropdown .site-dropdown-menu{left:0;right:0}
-/* Schematic illustration at rest, original product photograph on hover/focus. */
+/* Product imagery shares a frame so both views stay aligned. */
 .product-visual{position:relative}
 .product .product-visual .product-illustration,.product .product-visual .product-photo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;transition:opacity .28s ease,transform .35s ease}
 .product .product-visual .product-illustration{opacity:1;padding:8px 4px;mix-blend-mode:normal}
-.product .product-visual .product-photo{opacity:0;transform:scale(.96)}
-@media(hover:hover){.product:hover .product-illustration{opacity:0;transform:scale(1.03)}.product:hover .product-photo{opacity:1;transform:scale(1)}}
-.product:focus-visible .product-illustration{opacity:0;transform:scale(1.03)}
-.product:focus-visible .product-photo{opacity:1;transform:scale(1)}
 .technical-section .diagram-controls{padding-bottom:28px}
 .technical-panel .inset-face{fill:#11171c}.technical-panel .cable{stroke-width:1.5}.technical-panel .wheel{fill:#101010}
 .technical-panel .system-graph{stroke-width:1.05}
 @media(prefers-reduced-motion:reduce){.product .product-visual img{transition:none!important;transform:none!important}}
-@media(hover:none){.product .product-visual .product-photo{opacity:1;transform:none}.product .product-visual .product-illustration{opacity:0}}
 .product .product-visual .product-illustration{padding:12px 12px 34px}
 .product .product-visual .product-photo{padding-bottom:30px}
 /* Product showcase: dark surfaces and fine technical linework. */
@@ -498,7 +493,7 @@ footer .footline{margin-top:32px}
 /* Shared navigation scale and final alignment refinements. */
 :root{--nav-link-size:16px}
 header #nav>a,.footer-nav>a{font-size:var(--nav-link-size)}
-header #nav>a[aria-current="page"]{text-decoration-thickness:3px;text-underline-offset:7px}
+header #nav>a[aria-current="page"]{text-decoration-thickness:var(--active-underline);text-underline-offset:7px}
 .copy-contact{border:0}
 .copy-contact:hover{border:0}
 .copy-contact:focus:not(:focus-visible){outline:none}
@@ -508,8 +503,8 @@ header #nav>a[aria-current="page"]{text-decoration-thickness:3px;text-underline-
 header{view-transition-name:hirano-header}
 header #nav>a{position:relative;transition:color .18s ease-out}
 header #nav.has-nav-indicator>a[aria-current="page"]{text-decoration:none}
-.nav-active-indicator{position:absolute;left:0;right:0;bottom:1px;height:3px;background:var(--hirano-blue);pointer-events:none;view-transition-name:hirano-nav-indicator}
-header #nav>a::before{content:"";position:absolute;left:0;right:0;bottom:1px;height:3px;background:var(--hirano-blue);transform:scaleX(0);transform-origin:left;opacity:.55;transition:transform .2s cubic-bezier(.25,1,.5,1)}
+.nav-active-indicator{position:absolute;left:0;right:0;bottom:1px;height:var(--active-underline);background:var(--hirano-blue);pointer-events:none;view-transition-name:hirano-nav-indicator}
+header #nav>a::before{content:"";position:absolute;left:0;right:0;bottom:1px;height:var(--active-underline);background:var(--hirano-blue);transform:scaleX(0);transform-origin:left;opacity:.55;transition:transform .2s cubic-bezier(.25,1,.5,1)}
 header #nav>a:not([aria-current="page"]):is(:hover,:focus-visible)::before{transform:scaleX(1)}
 ::view-transition-group(root){animation-duration:240ms;animation-timing-function:cubic-bezier(.25,1,.5,1)}
 ::view-transition-old(root){animation:hirano-page-out 180ms ease-out both}
