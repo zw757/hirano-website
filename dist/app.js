@@ -17,6 +17,8 @@ function setLanguage(value) {
   currentLanguage = ['en','zh','ja','es'].includes(value) ? value : 'en';
   document.documentElement.lang = currentLanguage === 'zh' ? 'zh-CN' : currentLanguage;
   lang.value = currentLanguage;
+  document.querySelector('#languageLabel').textContent = {en:'English',zh:'中文',ja:'日本語',es:'Español'}[currentLanguage];
+  document.querySelectorAll('[data-language]').forEach(option => option.setAttribute('aria-checked', String(option.dataset.language === currentLanguage)));
   bilingual.forEach(el => { el.innerHTML = currentLanguage === "zh" ? el.dataset.zh : translated(el.dataset.copyKey || el.dataset.zh, el.dataset.en); });
   try { localStorage.setItem('hirano-language', currentLanguage); } catch {}
   const labels = {
@@ -33,7 +35,44 @@ function setLanguage(value) {
   renderResults();
   document.dispatchEvent(new Event('hirano:languagechange'));
 }
-lang.onchange = () => setLanguage(lang.value);
+const languageMenu = document.querySelector('#languageMenu');
+const languageOptions = [...languageMenu.querySelectorAll('[data-language]')];
+function closeLanguage(returnFocus = false) {
+  languageMenu.hidden = true;
+  lang.setAttribute('aria-expanded','false');
+  if (returnFocus) lang.focus();
+}
+function openLanguage() {
+  languageMenu.hidden = false;
+  lang.setAttribute('aria-expanded','true');
+  languageOptions.find(option => option.dataset.language === currentLanguage).focus();
+}
+lang.onclick = () => languageMenu.hidden ? openLanguage() : closeLanguage(true);
+lang.addEventListener('keydown', event => {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); openLanguage(); }
+});
+languageOptions.forEach(option => option.onclick = () => {
+  setLanguage(option.dataset.language);
+  closeLanguage(true);
+});
+languageMenu.addEventListener('keydown', event => {
+  const index = languageOptions.indexOf(document.activeElement);
+  let next = index;
+  if (event.key === 'ArrowDown') next = (index + 1) % languageOptions.length;
+  else if (event.key === 'ArrowUp') next = (index - 1 + languageOptions.length) % languageOptions.length;
+  else if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = languageOptions.length - 1;
+  else if (event.key === 'Escape') { event.preventDefault(); closeLanguage(true); return; }
+  else if (event.key === 'Tab') { closeLanguage(); return; }
+  else return;
+  event.preventDefault(); languageOptions[next].focus();
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.language-control')) closeLanguage();
+});
+document.querySelector('.language-control').addEventListener('focusout', event => {
+  if (!event.currentTarget.contains(event.relatedTarget)) closeLanguage();
+});
 const nav = document.querySelector('#nav');
 const menu = document.querySelector('#menu');
 function toggleMenu(open) {
@@ -69,7 +108,7 @@ function setSearch(open) {
   searchToggle.setAttribute('aria-expanded', String(open));
   document.body.classList.toggle('search-open',open);
   document.querySelectorAll('body > main, body > section, body > footer, header > .head').forEach(el => el.inert = open);
-  if (open) { toggleMenu(false); renderResults(); searchInput.focus(); }
+  if (open) { closeLanguage(); toggleMenu(false); renderResults(); searchInput.focus(); }
   else searchToggle.focus();
 }
 searchToggle.onclick = () => setSearch(searchPanel.hidden);

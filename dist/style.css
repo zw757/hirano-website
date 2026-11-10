@@ -210,3 +210,19 @@ html:lang(zh) .hero-stage h1{font-size:min(5.05vw,9.6svh,90px)}
 .faq-credit{font-size:11px;color:#909090;margin-top:22px;text-align:right}.faq-credit a{text-decoration:underline;text-underline-offset:3px}
 html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [data-slot="faq-answer"]{line-height:1.9}
 @media(max-width:700px){.faq-section{grid-template-columns:1fr;gap:32px}.faq-heading{position:static}}
+/* Custom language menu: keep the browser's native popup out of the design. */
+.language-control{position:relative}
+.language-control #lang{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:92px;max-width:none;border:0;border-radius:6px;padding:10px 23px 10px 8px;background:transparent;color:var(--paper);font:inherit;font-size:14px;font-weight:400;cursor:pointer}
+.language-control #lang:hover,.language-control #lang[aria-expanded="true"]{background:#ffffff08;color:#8bb7ff}
+.language-chevron{right:8px;transition:transform .18s}
+.language-control:has(#lang[aria-expanded="true"]) .language-chevron{transform:rotate(180deg);color:#8bb7ff}
+#languageMenu[hidden]{display:none}
+#languageMenu{position:absolute;right:0;top:calc(100% + 12px);z-index:30;min-width:172px;padding:6px;background:#1b1b1b;border:1px solid #ffffff1c;border-radius:12px;box-shadow:0 16px 40px #0007}
+.headtools #languageMenu button{width:100%;height:auto;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:11px 12px;border:0;border-radius:7px;background:transparent;color:#e6e6e6;text-align:left;font-size:14px}
+.headtools #languageMenu button:hover,.headtools #languageMenu button:focus-visible{background:#ffffff0c;color:white}
+.headtools #languageMenu button[aria-checked="true"]{background:#4c91ff1c;color:#8bb7ff}
+.language-check{visibility:hidden;font-size:13px}
+[aria-checked="true"]>.language-check{visibility:visible}
+#languageMenu button:focus-visible{outline:2px solid #4c91ff;outline-offset:-2px}
+@media(max-width:700px){.language-control #lang{min-width:86px;font-size:12px;padding-inline:6px 20px}#languageMenu{min-width:160px}}
+#lang #languageLabel{font-size:inherit;vertical-align:baseline;margin-left:0;line-height:1.3}
