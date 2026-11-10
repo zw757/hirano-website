@@ -168,3 +168,5 @@ nav a{font-size:16px}nav a[aria-current="page"]{text-decoration:underline;text-u
 @media(max-width:700px){#productGrid{gap:14px}.product{border-radius:22px}.product-visual{height:165px}.product .product-visual img{padding:12px}.product-copy{padding:22px 16px 60px;border-radius:22px 22px 0 0;min-height:215px}.product h3{font-size:21px}.product p{font-size:13px}.product-arrow{right:16px}}
 @media(max-width:380px){#productGrid{grid-template-columns:1fr}.product-visual{height:240px}.product-copy{min-height:180px}}
 @media(prefers-reduced-motion:reduce){.company-cta:hover,.product:is(:hover,:focus-visible),.product:is(:hover,:focus-visible) img{transform:none}}
+/* Both photo panels share one SVG clipping path and scale together. */
+footer,.footline{border-top:0}
