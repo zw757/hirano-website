@@ -1,11 +1,11 @@
 const products = [
-  ['Lithium battery packs','动力锂电池包','Vehicle power with in-house battery management.','搭载自主研发的电池管理系统。','lithium.webp','battery.html'],
-  ['Fast chargers','高频快速充电机','Onboard and stationary chargers from DC 24 V to 800 V.','覆盖 DC24V 至 DC800V，支持车载与放置型。','charger.webp','chargers.html'],
-  ['Energy storage','储能系统','Second-life batteries and off-grid power applications.','面向动力电池梯次利用与离网供电。','es.png','EnergyStorage.html'],
-  ['Battery technology','新一代电池技术','Sodium-ion cells, semi-solid batteries and liquid cooling.','钠离子、半固态电池与液冷电池技术。','technology.webp','NewTechnology.html']
+  ['Lithium battery packs','动力锂电池包','Vehicle power with in-house battery management.','搭载自主研发的电池管理系统。','lithium-cutout.webp','battery.html'],
+  ['Fast chargers','高频快速充电机','Onboard and stationary chargers from DC 24 V to 800 V.','覆盖 DC24V 至 DC800V，支持车载与放置型。','charger-cutout.webp','chargers.html'],
+  ['Energy storage','储能系统','Second-life batteries and off-grid power applications.','面向动力电池梯次利用与离网供电。','storage-cutout.webp','EnergyStorage.html'],
+  ['Battery technology','新一代电池技术','Sodium-ion cells, semi-solid batteries and liquid cooling.','钠离子、半固态电池与液冷电池技术。','technology-cutout.webp','NewTechnology.html']
 ];
 const grid = document.querySelector('#productGrid');
-if (grid) grid.innerHTML = products.map(([name,zh,copy,translation,img,link],index) => `<a class="product" href="http://www.hirano.com.cn/${link}"><div class="product-heading"><h3 data-zh="${zh}">${name}</h3><span class="product-number" aria-hidden="true">${String(index+1).padStart(2,"0")}</span></div><div class="product-visual"><img class="product-illustration" loading="lazy" alt="" src="assets/illustration-${["lithium","charger","storage","technology"][index]}.svg"><img class="product-photo" loading="lazy" alt="" src="assets/${img}"></div><div class="product-copy"><p data-zh="${translation}">${copy}</p><i class="product-arrow" aria-hidden="true">↗</i></div></a>`).join('');
+if (grid) grid.innerHTML = products.map(([name,zh,copy,translation,img,link],index) => `<a class="product" href="http://www.hirano.com.cn/${link}"><div class="product-heading"><h3 data-zh="${zh}">${name}</h3><span class="product-number" aria-hidden="true">${String(index+1).padStart(2,"0")}</span></div><div class="product-visual"><img class="product-illustration" loading="lazy" alt="" src="assets/illustration-${["lithium","charger","storage","technology"][index]}.svg"><img class="product-photo" loading="lazy" alt="" src="assets/${img}"></div><div class="product-copy"><p data-zh="${translation}">${copy}</p></div></a>`).join('');
 const bilingual = [...document.querySelectorAll('[data-zh]')];
 bilingual.forEach(el => el.dataset.en = el.innerHTML);
 const lang = document.querySelector('#lang');
