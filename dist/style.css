@@ -193,7 +193,7 @@ html:lang(es) .product h3{font-size:22px}
 @media(max-width:700px){#lang{max-width:92px;padding:8px 4px;font-size:12px}.head{gap:6px}.logo{width:105px}html:lang(es) .hero-stage h1,html:lang(ja) .hero-stage h1{font-size:min(7.7vw,7svh,48px)}}
 .mast::before{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 78%,transparent)}
 .logo-set>a{width:clamp(96px,11.6vw,205px);height:clamp(40px,8.4svh,90px);display:grid;place-items:center;border:1px solid #464646;border-radius:7px}
-.logo-set>a:hover{border-color:var(--hirano-blue-text);background:#ffffff05}
+.logo-set>a:hover{background:#ffffff0a}
 .brand-strip:focus-within .brand-track{animation-play-state:paused}
 html:lang(zh) .hero-stage h1{font-size:min(5.05vw,9.6svh,90px)}
 @media(max-width:700px){html:lang(zh) .hero-stage h1{font-size:min(8.4vw,7.5svh,52px)}}
@@ -462,7 +462,7 @@ footer .footline{margin-top:56px}
 /* Balance the battery's raised top against the visible headline glyphs. */
 h1 .middle .capsule{flex-shrink:0;transform:translateY(.09em)}
 
-.company-cta:hover{background:var(--hirano-blue);filter:brightness(.9)}
+
 :focus-visible{outline-color:var(--hirano-blue)}
 .products .product:is(:hover,:focus-visible){border-color:var(--hirano-blue)}
 
@@ -478,7 +478,7 @@ footer .footline{margin-top:32px}
 .brand-name{position:absolute;bottom:8px;left:5px;right:5px;text-align:center;color:#f6f6f4;font-size:11px;line-height:1.2;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none}
 .logo-set>a:is(:hover,:focus-visible) .brand-name{opacity:1;transform:translateY(0)}
 .logo-set>a:is(:hover,:focus-visible) img{transform:translateY(-8px)}
-.logo-set>a:is(:hover,:focus-visible){border-color:var(--hirano-blue)}
+.logo-set>a:focus-visible{border-color:var(--hirano-blue)}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .about-banner{width:calc(100% - 2 * clamp(20px,5.8vw,80px));margin:0 auto;overflow:hidden;border-radius:16px}
 .about-banner>img{display:block;width:100%;height:clamp(300px,39vw,650px);object-fit:cover;object-position:center 56%}
@@ -563,3 +563,11 @@ header #nav>a:not([aria-current="page"]):is(:hover,:focus-visible)::before{trans
  .company .company-building .glass{animation:none}
  .company-drawing,.company .company-photo{transition:none}
 }
+
+/* Refined shared CTA: a restrained surface, clear focus, and no arrows. */
+.company-cta{border:1px solid rgb(255 255 255 / .16);border-radius:10px;padding:14px 24px;min-height:48px;font-weight:550;letter-spacing:-.015em;box-shadow:inset 0 1px 0 rgb(255 255 255 / .12);transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
+.company-cta:hover{background:color-mix(in srgb,var(--hirano-blue) 92%,white);filter:none;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .18),0 5px 18px rgb(var(--hirano-blue-rgb) / .15)}
+.company-cta:active{transform:translateY(0);box-shadow:inset 0 1px 3px rgb(0 0 0 / .12)}
+.company-cta:focus-visible{outline:2px solid var(--hirano-blue-text);outline-offset:4px}
+.logo-set>a:hover:not(:focus-visible){outline:none;border-color:#464646}
+@media(prefers-reduced-motion:reduce){.company-cta{transition:none}.company-cta:hover,.company-cta:active{transform:none}}

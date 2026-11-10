@@ -48,3 +48,5 @@ print('Created both recruitment pages from the published source content')
 
 # Keep the recruitment content inline on the Join us landing page.
 exec(Path('scripts/integrate-recruitment.py').read_text())
+
+exec(Path('scripts/enhance-careers-gallery.py').read_text())

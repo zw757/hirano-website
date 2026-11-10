@@ -12,3 +12,18 @@
  document.querySelectorAll('a[href="#campus-recruitment"]').forEach(a=>a.addEventListener('click',()=>activate('campus')));
  addEventListener('hashchange',fromHash);fromHash();
 })();
+// Use the displayed recruiting contact for every application draft.
+(() => {
+ const contact=document.querySelector('.recruitment-contact a[href^="mailto:"]');
+ if(!contact)return;
+ const recipient=contact.getAttribute('href').slice(7).split('?')[0];
+ function updateApplications(){
+  const lang=document.documentElement.lang;
+  const prefix=lang.startsWith('zh')?'应聘':lang==='ja'?'応募':lang==='es'?'Solicitud':'Application';
+  document.querySelectorAll('.recruitment-job').forEach(job=>{
+   const title=job.querySelector('.recruitment-role').textContent.trim();
+   job.querySelector('.company-cta').href='mailto:'+recipient+'?subject='+encodeURIComponent(prefix+' — '+title);
+  });
+ }
+ document.addEventListener('hirano:languagechange',updateApplications);updateApplications();
+})();
