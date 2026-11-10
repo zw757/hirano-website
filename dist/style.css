@@ -417,3 +417,14 @@ footer .footer-heat + .footline{margin-top:28px}
  .hero-copy{gap:16px}
  .hero-stage>.hero-photos{grid-column:2;grid-row:1}
 }
+/* Let the photo mark occupy more of the tall, narrow hero. */
+@media(min-width:701px) and (max-width:1200px) and (max-aspect-ratio:1/1){
+ .hero-stage>.hero-photos{
+  width:128%;
+  max-width:none;
+  height:100%;
+  object-fit:contain;
+  object-position:right center;
+  transform:translateY(-8svh);
+ }
+}
