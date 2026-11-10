@@ -227,3 +227,16 @@ function mountNavIndicator() {
 mountNavIndicator();
 document.addEventListener('hirano:languagechange', mountNavIndicator);
 
+
+// Keep the current product visible when its category row overflows on small screens.
+function revealActiveProductTab() {
+ const tabs=document.querySelector('.product-tabs');
+ const active=tabs?.querySelector('[aria-current="page"]');
+ if(!active)return;
+ requestAnimationFrame(()=>{
+  const row=tabs.getBoundingClientRect(),item=active.getBoundingClientRect();
+  tabs.scrollLeft+=item.left-row.left-(tabs.clientWidth-item.width)/2;
+ });
+}
+revealActiveProductTab();
+document.addEventListener('hirano:languagechange',revealActiveProductTab);
