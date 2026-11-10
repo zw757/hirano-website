@@ -17,3 +17,13 @@
 html:lang(zh) .careers-page p,html:lang(ja) .careers-page p{line-height:1.95}
 @media(max-width:1000px){.careers-benefit-grid{grid-template-columns:1fr 1fr;gap:36px}.careers-work-grid img{height:240px}}
 @media(max-width:700px){.careers-hero{grid-template-columns:1fr;gap:36px;padding-block:40px}.careers-hero img{height:300px}.careers-work-grid{grid-template-columns:1fr 1fr;gap:14px}.careers-work-grid img{height:200px}.careers-work-grid img:first-child{grid-column:1/-1;height:270px}.careers-role-grid{grid-template-columns:1fr}.careers-benefit-grid{gap:34px 24px}.careers-page h3{font-size:21px}.careers-number{margin-bottom:22px}.careers-benefit-grid p{font-size:14px}}
+
+/* Put the practical benefits directly in the recruitment hero. */
+.careers-hero h1{margin-bottom:30px}
+.careers-hero .careers-benefits-title{font-size:22px;letter-spacing:-.025em;margin:0 0 24px}
+.careers-hero .careers-benefit-grid{grid-template-columns:1fr 1fr;gap:24px 30px}
+.careers-hero .careers-benefit-grid article{padding-top:16px;border-top:1px solid #333}
+.careers-hero .careers-number{margin-bottom:14px;font-size:12px}
+.careers-hero .careers-benefit-grid h3{font-size:20px;margin-bottom:10px}
+.careers-hero .careers-benefit-grid p{font-size:14px;line-height:1.7}
+@media(max-width:700px){.careers-hero .careers-benefit-grid{gap:24px 20px}.careers-hero .careers-benefit-grid h3{font-size:18px}}

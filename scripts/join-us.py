@@ -38,4 +38,5 @@ for title,copy,label,url in [(('Campus recruitment','校园招聘','新卒採用
 body+='</div></section></main>'
 (R/'JoinUs.html').write_text(prefix+body+suffix)
 (R/'translations.js').write_text('const translations = '+json.dumps(data,ensure_ascii=False)+';\n')
+exec(Path('scripts/refine-careers.py').read_text())
 print('Created multilingual Join Us page and shared navigation links')
