@@ -31,7 +31,7 @@ function setLanguage(value) {
   document.querySelector('#menu').setAttribute('aria-label', labels[1]);
   lang.setAttribute('aria-label', labels[2]);
   const title = document.querySelector('.interior h1') || document.querySelector('.hero-stage h1');
-  if (title) document.title = title.textContent.trim().replace(/\s+/g,' ') + ' | Hirano';
+  if (title) document.title = title.innerText.trim().replace(/\s+/g,' ') + ' | Hirano';
   renderResults();
   languageDropdown.refresh(currentLanguage);
   document.dispatchEvent(new Event('hirano:languagechange'));
