@@ -15,9 +15,25 @@ news=[
  source=('Highstar · Concept vehicle image','海四达 · 概念车辆图片','海四達 · コンセプト車両画像','Highstar · Imagen del vehículo conceptual'),
  image='assets/news-sodium-forklift.png',imageAlt='Komatsu concept electric forklift shown in Highstar’s sodium-ion battery report')]
 
+news.extend([
+ dict(date='2024-08-30',url='https://www.rjetech.com/col34/34',
+ title=('Toyota and Hirano visit Tianyi Energy','日本丰田与上海平野莅临天弋能源考察交流','豊田と上海平野が天弋能源を訪問','Toyota e Hirano visitan Tianyi Energy'),
+ copy=('Representatives from Toyota Industries and Shanghai Hirano visited Tianyi Energy on August 29 to tour its exhibition hall, R&D testing centre, and smart factory, and discuss potential cooperation.','8月29日，日本丰田自动织机与上海平野代表一行到访天弋能源，参观展厅、研发测试中心与智能工厂，交流技术与合作机会。','8月29日、豊田自動織機と上海平野の代表団が天弋能源を訪問。展示ホール、研究開発・試験センター、スマート工場を見学し、協業の可能性について意見交換しました。','Representantes de Toyota Industries y Shanghai Hirano visitaron Tianyi Energy el 29 de agosto para conocer su sala de exposición, centro de pruebas de I+D y fábrica inteligente, y explorar posibles colaboraciones.'),
+ source=('Tianyi Energy / RJE Tech','天弋能源／融捷能源','天弋能源／融捷能源','Tianyi Energy / RJE Tech'),
+ image='assets/news-toyota-tianyi.jpg',imageAlt='Toyota Industries and Shanghai Hirano representatives visiting Tianyi Energy; photograph from Tianyi Energy'),
+ dict(date='2019-12-24',url='https://www.spacechina.com/n25/n2014789/n2014809/c2790695/content.html',
+ title=('Battery systems for Daxing Airport ground vehicles','为大兴机场地面车辆提供锂电动力','大興空港の地上車両向け電池システム','Baterías para vehículos de tierra del aeropuerto de Daxing'),
+ copy=('China Space News reports on the delivery of 20 Toyota baggage tractors to Beijing Daxing International Airport, describing Hirano’s collaboration with Shanghai Power Energy Storage and Toyota on their battery power systems.','《中国航天报》报道了20台套丰田行李牵引车交付北京大兴国际机场，并介绍了平野与上海动力储能公司、日本丰田在锂电动力系统方面的合作。','中国航天報は、北京大興国際空港への豊田製手荷物牽引車20台分の納入と、その電池動力システムにおける平野、上海動力儲能、豊田の協力を紹介しています。','China Space News informa de la entrega de 20 tractores de equipaje Toyota al aeropuerto de Pekín-Daxing y de la colaboración entre Hirano, Shanghai Power Energy Storage y Toyota en sus sistemas de baterías.'),
+ source=('China Space News / CASC','中国航天报／中国航天科技集团','中国航天報／中国航天科技集団','China Space News / CASC'),
+ image='assets/wordmark.png',imageAlt='Hirano company logo',imageStyle='brand')
+])
+news.sort(key=lambda item:item['date'],reverse=True)
+for item in news:
+ if item.get('image')=='assets/news-sodium-forklift.png':item['imageStyle']='contain'
+
 s='<section class="about-news wrap" id="news" aria-labelledby="news-heading"><div class="news-heading">'+t(('News','新闻动态','ニュース','Noticias'),'h2','id="news-heading"')+'</div><div class="news-layout">'
 for i,item in enumerate(news):
- s+='<article class="news-card'+(' news-featured' if i==0 else '')+'"><a href="'+item['url']+'" target="_blank" rel="noopener noreferrer">'
+ s+='<article class="news-card'+(' news-featured' if i==0 else '')+(' news-'+item['imageStyle'] if item.get('imageStyle') else '')+'"><a href="'+item['url']+'" target="_blank" rel="noopener noreferrer">'
  if item.get('image'):s+='<img class="news-photo" src="'+item['image']+'" alt="'+html.escape(item.get('imageAlt','Hirano representatives meeting faculty at Shanghai University of Engineering Science'),quote=True)+'" loading="lazy">'
  s+='<div class="news-copy"><time datetime="'+item['date']+'">'+item['date'].replace('-','.')+'</time>'+t(item['title'],'h3')+t(item['copy'],'p')+'<span class="news-source">'+t(item['source'])+'</span></div></a></article>'
 s+='</div></section>'
@@ -26,5 +42,5 @@ page=re.sub(r'<section class="about-community wrap"[^>]*>',lambda m:s+m.group(),
 if 'href="about-news.css' not in page:page=page.replace('</head>','<link rel="stylesheet" href="about-news.css"></head>')
 p.write_text(page)
 (R/'translations.js').write_text('const translations = '+json.dumps(data,ensure_ascii=False)+';\n')
-Path('scripts/news-sources.json').write_text(json.dumps({'checked':'2026-11-10','items':news,'additionalPhotoCredits':{'hainan':{'credit':'People.cn / Niu Liangyu','article':'https://hi.people.com.cn/n2/2025/0126/c231190-41121648.html','image':'http://hi.people.com.cn/NMediaFile/2025/0126/LOCAL1737871920311JFGR9LXIIU.jpg'},'sodium':{'credit':'Highstar concept vehicle image, republished by China Powder Network','article':'https://cn.highstar.com/companynews/269','image':'https://img2.cnpowder.com.cn/img/daily/2024/03/09/083455_294306_newsimg_news.png'}},'photoCredit':'School of Mechanical and Automotive Engineering, Shanghai University of Engineering Science. Photo from the linked 2026-10-16 report.'},ensure_ascii=False,indent=2))
-print('Added 3 dated, source-linked news items in all four languages')
+Path('scripts/news-sources.json').write_text(json.dumps({'checked':'2026-11-10','items':news,'additionalPhotoCredits':{'tianyi':{'credit':'Tianyi Energy / RJE Tech','article':'https://www.rjetech.com/col34/34','image':'https://www.rjetech.com/upload/image/2024-09/1725527872484.jpg'},'hainan':{'credit':'People.cn / Niu Liangyu','article':'https://hi.people.com.cn/n2/2025/0126/c231190-41121648.html','image':'http://hi.people.com.cn/NMediaFile/2025/0126/LOCAL1737871920311JFGR9LXIIU.jpg'},'sodium':{'credit':'Highstar concept vehicle image, republished by China Powder Network','article':'https://cn.highstar.com/companynews/269','image':'https://img2.cnpowder.com.cn/img/daily/2024/03/09/083455_294306_newsimg_news.png'}},'photoCredit':'School of Mechanical and Automotive Engineering, Shanghai University of Engineering Science. Photo from the linked 2026-10-16 report.'},ensure_ascii=False,indent=2))
+print(f'Added {len(news)} dated, source-linked news items in all four languages')

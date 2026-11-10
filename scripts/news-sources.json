@@ -49,6 +49,30 @@
       "imageAlt": "Hainan Hirano vehicle rollout ceremony; photograph by People.cn reporter Niu Liangyu"
     },
     {
+      "date": "2024-08-30",
+      "url": "https://www.rjetech.com/col34/34",
+      "title": [
+        "Toyota and Hirano visit Tianyi Energy",
+        "日本丰田与上海平野莅临天弋能源考察交流",
+        "豊田と上海平野が天弋能源を訪問",
+        "Toyota e Hirano visitan Tianyi Energy"
+      ],
+      "copy": [
+        "Representatives from Toyota Industries and Shanghai Hirano visited Tianyi Energy on August 29 to tour its exhibition hall, R&D testing centre, and smart factory, and discuss potential cooperation.",
+        "8月29日，日本丰田自动织机与上海平野代表一行到访天弋能源，参观展厅、研发测试中心与智能工厂，交流技术与合作机会。",
+        "8月29日、豊田自動織機と上海平野の代表団が天弋能源を訪問。展示ホール、研究開発・試験センター、スマート工場を見学し、協業の可能性について意見交換しました。",
+        "Representantes de Toyota Industries y Shanghai Hirano visitaron Tianyi Energy el 29 de agosto para conocer su sala de exposición, centro de pruebas de I+D y fábrica inteligente, y explorar posibles colaboraciones."
+      ],
+      "source": [
+        "Tianyi Energy / RJE Tech",
+        "天弋能源／融捷能源",
+        "天弋能源／融捷能源",
+        "Tianyi Energy / RJE Tech"
+      ],
+      "image": "assets/news-toyota-tianyi.jpg",
+      "imageAlt": "Toyota Industries and Shanghai Hirano representatives visiting Tianyi Energy; photograph from Tianyi Energy"
+    },
+    {
       "date": "2024-03-07",
       "url": "https://cn.highstar.com/companynews/269",
       "title": [
@@ -70,10 +94,41 @@
         "Highstar · Imagen del vehículo conceptual"
       ],
       "image": "assets/news-sodium-forklift.png",
-      "imageAlt": "Komatsu concept electric forklift shown in Highstar’s sodium-ion battery report"
+      "imageAlt": "Komatsu concept electric forklift shown in Highstar’s sodium-ion battery report",
+      "imageStyle": "contain"
+    },
+    {
+      "date": "2019-12-24",
+      "url": "https://www.spacechina.com/n25/n2014789/n2014809/c2790695/content.html",
+      "title": [
+        "Battery systems for Daxing Airport ground vehicles",
+        "为大兴机场地面车辆提供锂电动力",
+        "大興空港の地上車両向け電池システム",
+        "Baterías para vehículos de tierra del aeropuerto de Daxing"
+      ],
+      "copy": [
+        "China Space News reports on the delivery of 20 Toyota baggage tractors to Beijing Daxing International Airport, describing Hirano’s collaboration with Shanghai Power Energy Storage and Toyota on their battery power systems.",
+        "《中国航天报》报道了20台套丰田行李牵引车交付北京大兴国际机场，并介绍了平野与上海动力储能公司、日本丰田在锂电动力系统方面的合作。",
+        "中国航天報は、北京大興国際空港への豊田製手荷物牽引車20台分の納入と、その電池動力システムにおける平野、上海動力儲能、豊田の協力を紹介しています。",
+        "China Space News informa de la entrega de 20 tractores de equipaje Toyota al aeropuerto de Pekín-Daxing y de la colaboración entre Hirano, Shanghai Power Energy Storage y Toyota en sus sistemas de baterías."
+      ],
+      "source": [
+        "China Space News / CASC",
+        "中国航天报／中国航天科技集团",
+        "中国航天報／中国航天科技集団",
+        "China Space News / CASC"
+      ],
+      "image": "assets/wordmark.png",
+      "imageAlt": "Hirano company logo",
+      "imageStyle": "brand"
     }
   ],
   "additionalPhotoCredits": {
+    "tianyi": {
+      "credit": "Tianyi Energy / RJE Tech",
+      "article": "https://www.rjetech.com/col34/34",
+      "image": "https://www.rjetech.com/upload/image/2024-09/1725527872484.jpg"
+    },
     "hainan": {
       "credit": "People.cn / Niu Liangyu",
       "article": "https://hi.people.com.cn/n2/2025/0126/c231190-41121648.html",
