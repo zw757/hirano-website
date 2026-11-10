@@ -470,3 +470,5 @@ footer .footline{margin-top:56px}
  footer .footer-heat{margin:0 -3%;width:106%}
  footer .footline{margin-top:28px}
 }
+/* Balance the battery's raised top against the visible headline glyphs. */
+h1 .middle .capsule{flex-shrink:0;transform:translateY(.09em)}
