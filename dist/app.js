@@ -193,3 +193,17 @@ document.querySelectorAll('.applications details').forEach(details => {
   animation.onfinish = clean;animation.oncancel = clean;
  });
 });
+document.querySelectorAll('[data-technical-diagram]').forEach(diagram => {
+ const buttons=[...diagram.querySelectorAll('[data-select-part]')];
+ function select(part) {
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.selectPart === part)));
+  diagram.querySelectorAll('[data-part]').forEach(layer => layer.dataset.selected = String(layer.dataset.part === part));
+  diagram.querySelectorAll('[data-explain-part]').forEach(copy => copy.hidden = copy.dataset.explainPart !== part);
+ }
+ buttons.forEach(button => {
+  button.addEventListener('click',()=>select(button.dataset.selectPart));
+  button.addEventListener('focus',()=>select(button.dataset.selectPart));
+  button.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')select(button.dataset.selectPart)});
+ });
+ select(buttons[0].dataset.selectPart);
+});
