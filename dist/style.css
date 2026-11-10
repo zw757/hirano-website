@@ -502,3 +502,11 @@ footer .footline{margin-top:32px}
 }
 @media(prefers-reduced-motion:reduce){.brand-name,.logo-set>a img{transition:none}}
 .brand-strip:focus-within .brand-track{animation-play-state:paused}
+/* Shared navigation scale and final alignment refinements. */
+:root{--nav-link-size:16px}
+header #nav>a,.footer-nav>a{font-size:var(--nav-link-size)}
+header #nav>a[aria-current="page"]{text-decoration-thickness:3px;text-underline-offset:7px}
+.copy-contact{border:0}
+.copy-contact:hover{border:0}
+.copy-contact:focus:not(:focus-visible){outline:none}
+.company h2{margin-bottom:24px}
