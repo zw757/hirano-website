@@ -1,0 +1,59 @@
+{
+  "color": {
+    "brand": "#0077C5",
+    "canvas": "#101010",
+    "surface": "#141414",
+    "raised": "#1B1B1B",
+    "text": "#F6F6F4",
+    "textSecondary": "#B6B6B6",
+    "border": "#333333",
+    "lightSurface": "#FAFAFA",
+    "brandText": "color-mix(in srgb, #0077C5, white 45%)",
+    "brandSurface": "color-mix(in srgb, #0077C5 18%, #101010)"
+  },
+  "typography": {
+    "family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "pageTitle": "clamp(40px, 5.2vw, 84px)",
+    "sectionTitle": "clamp(34px, 3.7vw, 66px)",
+    "body": "16px",
+    "navigation": "16px",
+    "metadata": "13px",
+    "bodyLineHeight": 1.65,
+    "cjkLineHeight": 1.95
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    48,
+    64,
+    80,
+    120
+  ],
+  "radius": {
+    "input": "6px",
+    "button": "10px",
+    "dropdown": "12px",
+    "panel": "20px"
+  },
+  "layout": {
+    "container": "min(89%, 1536px)",
+    "navigationUnderline": "3px",
+    "productColumns": {
+      "desktop": 4,
+      "tablet": 2,
+      "smallMobile": 1
+    }
+  },
+  "motion": {
+    "button": "180ms ease",
+    "imageCrossfade": "280ms ease",
+    "gallery": "32px / second",
+    "logoIntro": "1.6s",
+    "reducedMotion": "Disable automatic movement and nonessential transforms"
+  }
+}
