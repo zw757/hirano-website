@@ -5,7 +5,7 @@ const products = [
   ['Battery technology','新一代电池技术','Sodium-ion cells, semi-solid batteries and liquid cooling.','钠离子、半固态电池与液冷电池技术。','Na-A3-48160H116-PNN-01G.png','NewTechnology.html']
 ];
 const grid = document.querySelector('#productGrid');
-grid.innerHTML = products.map(([name,zh,copy,translation,img,link]) => `<a class="product" href="http://www.hirano.com.cn/${link}"><img loading="lazy" alt="" src="assets/${img}"><h3 data-zh="${zh}">${name}</h3><p data-zh="${translation}">${copy}</p><span data-zh="查看详情 ↗">View details ↗</span></a>`).join('');
+grid.innerHTML = products.map(([name,zh,copy,translation,img,link]) => `<a class="product" href="http://www.hirano.com.cn/${link}"><img loading="lazy" alt="" src="assets/${img}"><h3 data-zh="${zh}">${name}</h3><p data-zh="${translation}">${copy}</p></a>`).join('');
 const bilingual = [...document.querySelectorAll('[data-zh]')];
 bilingual.forEach(el => el.dataset.en = el.innerHTML);
 const lang = document.querySelector('#lang');
@@ -69,3 +69,8 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!searchPanel.hidden && !event.target.closest('header')) setSearch(false);
 });
+
+const track = document.querySelector('.brand-track');
+const repeatedLogos = track.firstElementChild.cloneNode(true);
+repeatedLogos.setAttribute('aria-hidden', 'true');
+track.append(repeatedLogos);
