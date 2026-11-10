@@ -71,56 +71,6 @@
       ],
       "image": "assets/news-toyota-tianyi.jpg",
       "imageAlt": "Toyota Industries and Shanghai Hirano representatives visiting Tianyi Energy; photograph from Tianyi Energy"
-    },
-    {
-      "date": "2024-03-07",
-      "url": "https://cn.highstar.com/companynews/269",
-      "title": [
-        "Sodium-ion battery trials for electric forklifts",
-        "钠离子电池在电动叉车中开展应用验证",
-        "電動フォークリフト向けナトリウムイオン電池の実証",
-        "Pruebas de baterías de ion-sodio para carretillas eléctricas"
-      ],
-      "copy": [
-        "Hirano battery packs and Highstar sodium-ion cells enter trials in a Komatsu concept forklift.",
-        "平野电池组与海四达钠离子电芯在小松概念电动叉车中开展验证。",
-        "平野の電池パックと海四達のナトリウムイオンセルを小松のコンセプト車両で実証中です。",
-        "Baterías Hirano y celdas de ion-sodio Highstar se prueban en una carretilla conceptual de Komatsu."
-      ],
-      "source": [
-        "Highstar · Concept vehicle image",
-        "海四达 · 概念车辆图片",
-        "海四達 · コンセプト車両画像",
-        "Highstar · Imagen del vehículo conceptual"
-      ],
-      "image": "assets/news-sodium-forklift.png",
-      "imageAlt": "Komatsu concept electric forklift shown in Highstar’s sodium-ion battery report",
-      "imageStyle": "contain"
-    },
-    {
-      "date": "2019-12-24",
-      "url": "https://www.spacechina.com/n25/n2014789/n2014809/c2790695/content.html",
-      "title": [
-        "Battery systems for Daxing Airport ground vehicles",
-        "为大兴机场地面车辆提供锂电动力",
-        "大興空港の地上車両向け電池システム",
-        "Baterías para vehículos de tierra del aeropuerto de Daxing"
-      ],
-      "copy": [
-        "Hirano helped develop battery systems for 20 Toyota baggage tractors delivered to Daxing Airport.",
-        "平野参与开发锂电动力系统，为交付大兴机场的20台套丰田行李牵引车提供支持。",
-        "平野は大興空港に納入された豊田製手荷物牽引車20台分の電池システム開発に参画しました。",
-        "Hirano colaboró en las baterías de 20 tractores de equipaje Toyota entregados al aeropuerto de Daxing."
-      ],
-      "source": [
-        "China Space News / CASC",
-        "中国航天报／中国航天科技集团",
-        "中国航天報／中国航天科技集団",
-        "China Space News / CASC"
-      ],
-      "image": "assets/wordmark.png",
-      "imageAlt": "Hirano company logo",
-      "imageStyle": "brand"
     }
   ],
   "additionalPhotoCredits": {
