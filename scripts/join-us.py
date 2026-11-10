@@ -34,7 +34,7 @@ for i in range(1,8):
  if (R/f'assets/careers-tj{i}.jpg').exists():body+=f'<img src="assets/careers-tj{i}.jpg" alt="Hirano team activity {i}" loading="lazy">'
 body+='</div></section><section class="careers-opportunities wrap" id="opportunities">'+t('Opportunities','招聘信息','採用情報','Oportunidades',tag='h2')+'<div class="careers-role-grid">'
 for title,copy,label,url in [(('Campus recruitment','校园招聘','新卒採用','Recién graduados'),('Start your career at Hirano.','在平野开启职业旅程。','Hiranoでキャリアをスタート。','Comienza tu carrera en Hirano.'),('View campus recruitment','查看校园招聘','新卒採用を見る','Ver oportunidades para graduados'),'CampusRecruitment.html'),(('Experienced professionals','社会招聘','中途採用','Profesionales con experiencia'),('Bring your experience to our team.','与平野团队分享您的经验与专长。','あなたの経験を、私たちのチームへ。','Aporta tu experiencia a nuestro equipo.'),('View professional recruitment','查看社会招聘','中途採用を見る','Ver oportunidades profesionales'),'SocialRecruitment.html')]:
- body+='<article>'+t(*title,tag='h3')+t(*copy,tag='p')+'<a class="company-cta" href="http://www.hirano.com.cn/'+url+'">'+t(*label)+'</a></article>'
+ body+='<article>'+t(*title,tag='h3')+t(*copy,tag='p')+'<a class="company-cta" href="'+url+'">'+t(*label)+'</a></article>'
 body+='</div></section></main>'
 (R/'JoinUs.html').write_text(prefix+body+suffix)
 (R/'translations.js').write_text('const translations = '+json.dumps(data,ensure_ascii=False)+';\n')
