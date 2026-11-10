@@ -278,3 +278,29 @@ html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [
 }
 /* Give the homepage hero and the following figures room to breathe. */
 .mast + main > .stats{padding-top:clamp(64px,6vw,110px)}
+/* Match the group diagram to Hirano's rounded, blue-accented cards. */
+.org-chart{--org-line:#414141;margin-top:48px}
+.org-root{padding:20px 36px;border-radius:22px;font-size:24px;font-weight:550;letter-spacing:-.035em;background:#0077c5}
+.org-root::after{height:40px}
+.org-branches{gap:24px;margin-top:80px}
+.org-branch{padding-top:0;border:1px solid #343434;border-radius:24px;background:#1a1a1a}
+.org-branch::before{top:-40px;height:40px}
+.org-branch::after{top:-40px;left:-13px;right:-13px}
+.org-branch:first-child::after{left:50%}.org-branch:last-child::after{right:50%}
+.org-company{padding:28px 28px 30px;border:0;border-radius:24px 24px 0 0;background:transparent;text-align:left;min-height:150px}
+.org-category{color:#8bb7ff;font-size:13px;line-height:1.5;margin-bottom:15px}
+.org-company h3{font-size:clamp(23px,2.1vw,34px);font-weight:550;line-height:1.12;letter-spacing:-.04em;max-width:20ch}
+.org-roles{margin:0 -1px -1px;border:0;border-radius:24px;background:#0077c5;color:#f5faff;padding:26px 28px 30px;font-size:15px;line-height:1.65}
+.org-roles::before{display:none}
+.org-roles li{position:relative;padding-left:16px}
+.org-roles li::before{content:"";position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:#c9e6ff}
+.org-roles li+li{margin-top:15px}
+@media(max-width:1000px) and (min-width:701px){.org-company{padding:22px;min-height:152px}.org-roles{padding:24px 22px;font-size:14px}.org-company h3{font-size:24px}}
+@media(max-width:700px){
+ .org-root{font-size:21px;padding:18px 24px}
+ .org-root::after{height:32px;left:20px}
+ .org-branches{gap:24px;margin:32px 0 0 20px;padding-left:24px}
+ .org-branch::before{top:34px;left:-25px;height:0;width:24px}
+ .org-company{min-height:0;padding:24px}
+ .org-roles{padding:24px}
+}
