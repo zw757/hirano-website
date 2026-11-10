@@ -142,3 +142,9 @@ h1 { align-self: center; font-size: min(5.38vw, 10.3svh, 96px); font-weight: 600
 @media(max-width:700px) {
   .group-offices,.market-layout { grid-template-columns:1fr; gap:24px; }
 }
+nav a{font-size:16px}nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#699bda}
+.headtools button{font-size:19px;min-width:44px}.headtools{gap:2px}.lens{width:17px;height:17px;border-width:2px}.lens::after{width:8px;height:2px;right:-6px;bottom:-3px}
+.brand-strip{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.capsule img{object-position:center top;height:122%}
+.interior h1{font-size:clamp(40px,5.2vw,84px);max-width:16ch;letter-spacing:-.055em;line-height:1.04;margin:14px 0 24px}.interior .network{padding-top:6vw}.interior .products{padding-top:8vw}.products .textlink{color:#245985}.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding-block:clamp(65px,10vw,150px);min-height:65vh}.contact-layout .intro{font-size:18px;line-height:1.55;max-width:42ch;color:#b6b6b6}.contact-list dl{margin:0}.contact-list dt{border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:#a9b8c9}.contact-list dd{font-size:clamp(18px,1.9vw,30px);line-height:1.45;margin:8px 0 24px}.contact-list a:hover{text-decoration:underline}
+@media(max-width:700px){.contact-layout{grid-template-columns:1fr;gap:36px}}

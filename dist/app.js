@@ -1,16 +1,17 @@
 const products = [
-  ['Lithium battery packs','动力锂电池包','Vehicle power with in-house battery management.','搭载自主研发的电池管理系统。','KMC115-SH302C182-NKA-01.png','battery.html'],
-  ['Fast chargers','高频快速充电机','Onboard and stationary chargers from DC 24 V to 800 V.','覆盖 DC24V 至 DC800V，支持车载与放置型。','cdj.png','chargers.html'],
+  ['Lithium battery packs','动力锂电池包','Vehicle power with in-house battery management.','搭载自主研发的电池管理系统。','lithium.webp','battery.html'],
+  ['Fast chargers','高频快速充电机','Onboard and stationary chargers from DC 24 V to 800 V.','覆盖 DC24V 至 DC800V，支持车载与放置型。','charger.webp','chargers.html'],
   ['Energy storage','储能系统','Second-life batteries and off-grid power applications.','面向动力电池梯次利用与离网供电。','es.png','EnergyStorage.html'],
-  ['Battery technology','新一代电池技术','Sodium-ion cells, semi-solid batteries and liquid cooling.','钠离子、半固态电池与液冷电池技术。','Na-A3-48160H116-PNN-01G.png','NewTechnology.html']
+  ['Battery technology','新一代电池技术','Sodium-ion cells, semi-solid batteries and liquid cooling.','钠离子、半固态电池与液冷电池技术。','technology.webp','NewTechnology.html']
 ];
 const grid = document.querySelector('#productGrid');
-grid.innerHTML = products.map(([name,zh,copy,translation,img,link]) => `<a class="product" href="http://www.hirano.com.cn/${link}"><img loading="lazy" alt="" src="assets/${img}"><h3 data-zh="${zh}">${name}</h3><p data-zh="${translation}">${copy}</p></a>`).join('');
+if (grid) grid.innerHTML = products.map(([name,zh,copy,translation,img,link]) => `<a class="product" href="http://www.hirano.com.cn/${link}"><img loading="lazy" alt="" src="assets/${img}"><h3 data-zh="${zh}">${name}</h3><p data-zh="${translation}">${copy}</p></a>`).join('');
 const bilingual = [...document.querySelectorAll('[data-zh]')];
 bilingual.forEach(el => el.dataset.en = el.innerHTML);
 const lang = document.querySelector('#lang');
 lang.onclick = () => {
   const chinese = document.documentElement.lang === 'en';
+  try { localStorage.setItem('hirano-language',chinese ? 'zh' : 'en'); } catch {}
   document.documentElement.lang = chinese ? 'zh-CN' : 'en';
   bilingual.forEach(el => el.innerHTML = chinese ? el.dataset.zh : el.dataset.en);
   renderResults();
@@ -27,16 +28,7 @@ nav.onclick = () => toggleMenu(false);
 document.addEventListener('keydown', event => {
   if(event.key === 'Escape' && nav.classList.contains('open')) { toggleMenu(false); menu.focus(); }
 });
-const sections = ['top','company','products','applications','contact'];
-function markSection() {
-  let current = 'top';
-  for (const id of sections.slice(1)) {
-    if (document.getElementById(id).getBoundingClientRect().top <= innerHeight * .35) current = id;
-  }
-  nav.querySelectorAll('a').forEach(link => link.classList.toggle('active',link.hash === '#' + current));
-}
-addEventListener('scroll',markSection,{passive:true});
-markSection();
+
 
 const searchPanel = document.querySelector('#searchPanel');
 const searchToggle = document.querySelector('#searchToggle');
@@ -71,6 +63,9 @@ document.addEventListener('click', event => {
 });
 
 const track = document.querySelector('.brand-track');
+if (track) {
 const repeatedLogos = track.firstElementChild.cloneNode(true);
 repeatedLogos.setAttribute('aria-hidden', 'true');
 track.append(repeatedLogos);
+}
+try { if(localStorage.getItem('hirano-language')==='zh') lang.click(); } catch {}
