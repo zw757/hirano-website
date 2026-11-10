@@ -393,3 +393,4 @@ html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [
 .product-view-cursor{position:fixed;top:0;left:0;z-index:1000;pointer-events:none;display:flex;align-items:center;justify-content:center;min-width:104px;height:42px;padding:0 18px;border-radius:24px;background:#0077c5;color:#fff;border:1px solid #ffffff28;font:500 13px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .15s,scale .15s;box-shadow:0 4px 18px #0003}
 .product-view-cursor[data-visible="true"]{opacity:1}
 @media(prefers-reduced-motion:reduce){.product-view-cursor{transition:none}}
+.technical-section + .faq-section{margin-top:clamp(60px,7vw,110px)}
