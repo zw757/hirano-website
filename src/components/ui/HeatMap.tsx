@@ -1,3 +1,4 @@
+import { HIRANO_BLUE_RGB } from "../../lib/brand";
 // Bencho Heat map, MIT licensed. https://bencho.dev/licence
 // See dist/components/Bencho-LICENSE.txt. Brand palette and accessibility adapted for Hirano.
 import { useEffect, useRef, useState } from "react";
@@ -111,15 +112,18 @@ async function ensure() {
    cyan to a navy core. The others keep its shape — a light rim, a
    dark core, a bright band between — in other colours. */
 type Stops = [number, [number, number, number]][];
+function mixBrand(target: [number, number, number], amount: number): [number, number, number] {
+  return HIRANO_BLUE_RGB.map((channel, index) => Math.round(channel * (1 - amount) + target[index] * amount)) as [number, number, number];
+}
 export const PALETTES: Record<string, Stops> = {
   Hirano: [
-    [0.0, [192, 220, 255]],
-    [0.18, [139, 183, 255]],
-    [0.36, [76, 145, 255]],
-    [0.52, [0, 119, 197]],
-    [0.72, [12, 76, 133]],
-    [0.88, [13, 43, 75]],
-    [1.0, [10, 24, 42]],
+    [0.0, mixBrand([255, 255, 255], .75)],
+    [0.18, mixBrand([255, 255, 255], .5)],
+    [0.36, mixBrand([255, 255, 255], .25)],
+    [0.52, [...HIRANO_BLUE_RGB]],
+    [0.72, mixBrand([10, 16, 24], .35)],
+    [0.88, mixBrand([10, 16, 24], .65)],
+    [1.0, mixBrand([10, 16, 24], .85)],
   ],
   Neon: [
     [0.0, [255, 150, 225]],

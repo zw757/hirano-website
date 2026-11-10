@@ -1,3 +1,4 @@
+import { HIRANO_BLUE } from "./lib/brand";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Faq } from "./components/ui/faq";
@@ -67,7 +68,7 @@ function HiranoFaq({ page }: { page: keyof typeof questions }) {
   const [question,answer]=entry[language as keyof typeof entry] || entry.en;
   return {id:page+"-"+i,question,answer};
  });
- return <Faq key={language} items={items} accent="#0077c5" avatar={<span className="faq-avatar">H</span>} />;
+ return <Faq key={language} items={items} accent={HIRANO_BLUE} avatar={<span className="faq-avatar">H</span>} />;
 }
 document.querySelectorAll<HTMLElement>("[data-hirano-faq]").forEach(el=>{
  createRoot(el).render(<HiranoFaq page={el.dataset.hiranoFaq as keyof typeof questions}/>);
