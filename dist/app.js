@@ -69,3 +69,13 @@ repeatedLogos.setAttribute('aria-hidden', 'true');
 track.append(repeatedLogos);
 }
 try { if(localStorage.getItem('hirano-language')==='zh') lang.click(); } catch {}
+const enquiryForm = document.querySelector('#enquiryForm');
+if (enquiryForm) enquiryForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!enquiryForm.reportValidity()) return;
+  const data = new FormData(enquiryForm);
+  const subject = 'Website enquiry: ' + data.get('product');
+  const body = 'Name: ' + data.get('name') + '\nCompany: ' + data.get('company') + '\nEmail: ' + data.get('email') + '\nProduct: ' + data.get('product') + '\n\n' + data.get('message');
+  location.href = 'mailto:hirano@hirano.com.cn?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  document.querySelector('#enquiryStatus').textContent = document.documentElement.lang === 'zh-CN' ? '请在邮件应用中发送您的咨询。如草稿未打开，请直接发邮件至 hirano@hirano.com.cn。' : 'Send your enquiry in your email app. If no draft opens, email hirano@hirano.com.cn directly.';
+});
