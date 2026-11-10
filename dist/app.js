@@ -147,3 +147,49 @@ if (enquiryForm) enquiryForm.addEventListener('submit', event => {
   location.href = 'mailto:hirano@hirano.com.cn?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   document.querySelector('#enquiryStatus').textContent = ({zh:'请在邮件应用中发送您的咨询。如草稿未打开，请直接发邮件至 hirano@hirano.com.cn。',ja:'メールアプリから送信してください。下書きが開かない場合は hirano@hirano.com.cn へ直接ご連絡ください。',es:'Envíe su consulta desde su aplicación de correo. Si no se abre el borrador, escriba a hirano@hirano.com.cn.'})[currentLanguage] || 'Send your enquiry in your email app. If no draft opens, email hirano@hirano.com.cn directly.';
 });
+const copyMessages = {
+ en: ['Copy contact detail','Copied','Copy failed — select the text to copy'],
+ zh: ['复制联系方式','已复制','复制失败，请选中文字复制'],
+ ja: ['連絡先をコピー','コピーしました','テキストを選択してコピーしてください'],
+ es: ['Copiar datos de contacto','Copiado','Seleccione el texto para copiarlo']
+};
+function updateCopyLabels() {
+  document.querySelectorAll('.copy-contact').forEach(button => {
+    button.setAttribute('aria-label',copyMessages[currentLanguage][0]);
+    button.querySelector('.copy-feedback').textContent = '';
+  });
+  document.querySelectorAll('.map-pin').forEach(pin => pin.setAttribute('aria-label',pin.querySelector('.pin-label').textContent));
+}
+document.addEventListener('hirano:languagechange', updateCopyLabels);
+updateCopyLabels();
+document.querySelectorAll('.copy-contact').forEach(button => {
+ button.addEventListener('click', async () => {
+  const text = button.parentElement.querySelector('.copy-value').innerText.trim();
+  let success = false;
+  try { await navigator.clipboard.writeText(text); success = true; } catch {
+    const area = document.createElement('textarea');
+    area.value = text; area.style.position='fixed';area.style.opacity='0';
+    document.body.append(area);area.select();
+    try { success = document.execCommand('copy'); } catch {}
+    area.remove();button.focus();
+  }
+  const status = button.querySelector('.copy-feedback');
+  status.textContent = copyMessages[currentLanguage][success ? 1 : 2];
+  clearTimeout(button.copyTimeout);
+  button.copyTimeout = setTimeout(() => status.textContent='',2400);
+ });
+});
+document.querySelectorAll('.applications details').forEach(details => {
+ const summary = details.querySelector('summary');
+ summary.addEventListener('click', event => {
+  if (details.open || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  event.preventDefault();
+  const from = details.getBoundingClientRect().height;
+  details.open = true;
+  const to = details.getBoundingClientRect().height;
+  details.style.overflow = 'hidden';
+  const animation = details.animate([{height:from+'px'},{height:to+'px'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});
+  const clean = () => details.style.removeProperty('overflow');
+  animation.onfinish = clean;animation.oncancel = clean;
+ });
+});

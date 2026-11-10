@@ -226,3 +226,22 @@ html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [
 #languageMenu button:focus-visible{outline:2px solid #4c91ff;outline-offset:-2px}
 @media(max-width:700px){.language-control #lang{min-width:86px;font-size:12px;padding-inline:6px 20px}#languageMenu{min-width:160px}}
 #lang #languageLabel{font-size:inherit;vertical-align:baseline;margin-left:0;line-height:1.3}
+/* A natural-world projection, with one branded location pin per listed country. */
+.market-map img{aspect-ratio:720/400}
+.map-pin{width:17px;height:22px;position:absolute;display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:translate(-50%,-100%);cursor:pointer}
+.map-pin svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px #0003)}
+.map-pin svg path{fill:#0077c5;stroke:#fff;stroke-width:1}
+.map-pin svg circle{fill:#fff}
+.map-pin .pin-label{bottom:calc(100% + 7px);font-family:inherit}
+.map-pin:is(:hover,:focus-visible){z-index:5}.map-pin:focus-visible{outline:2px solid #0077c5;outline-offset:3px;border-radius:8px}
+.faq-section h2{margin-top:0}
+.contact-list .copy-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.copy-value{min-width:0;overflow-wrap:anywhere}
+.copy-contact{position:relative;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;background:transparent;border:1px solid #ffffff22;border-radius:6px;color:#b6b6b6;cursor:pointer}
+.copy-contact:hover{color:#8bb7ff;border-color:#4c91ff}.copy-contact svg{width:19px;height:19px}
+.copy-feedback{position:absolute;right:0;bottom:calc(100% + 7px);white-space:nowrap;font:12px/1.4 "Helvetica Neue",Arial,sans-serif;background:#202020;border-radius:4px;color:#8bb7ff;padding:5px 8px}.copy-feedback:empty{display:none}
+.message-section .company-cta{border-radius:6px;min-height:48px;padding:14px 24px;font-size:15px;background:#0077c5;color:white}
+.message-section .company-cta:hover{background:#0065aa}
+@keyframes application-open{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+.applications details[open] p{animation:application-open .32s ease-out}
+@media(prefers-reduced-motion:reduce){.applications details[open] p{animation:none}}
+@media(max-width:700px){.map-pin{width:14px;height:19px}}
