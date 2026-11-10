@@ -65,14 +65,14 @@ for p in P:
  head=head.replace('<link rel="stylesheet" href="components/faq.css">','')
  body='<main class="interior product-detail"><div class="wrap detail-top"><a class="detail-back" href="products.html">'+txt(ALL)+'</a><nav class="product-tabs" aria-label="Product categories">'
  for q in P:body+=f'<a href="{q["file"]}"'+(' aria-current="page"' if p==q else '')+'>'+txt(q['name'])+'</a>'
- body+='</nav></div><section class="detail-hero wrap"><div class="detail-intro">'+h(p['name'],'h1')+para(p['intro'])+'<div class="detail-actions"><a class="company-cta" href="contact.html?product='+p['file'].removesuffix('.html')+'#enquiryForm">'+txt(ASK)+'</a></div></div><figure class="detail-product"><span class="detail-number" aria-hidden="true">'+p['n']+'</span><img src="assets/'+p['img']+'" alt="'+html.escape(title)+'" fetchpriority="high"></figure></section>'
+ body+='</nav></div><section class="detail-hero wrap"><div class="detail-intro">'+h(p['name'],'h1')+para(p['intro'])+'<div class="detail-actions"><a class="company-cta" href="contact.html?product='+p['file'].removesuffix('.html')+'#enquiryForm">'+txt(ASK)+'</a></div></div><figure class="detail-product"><img src="assets/'+p['img']+'" alt="'+html.escape(title)+'" fetchpriority="high"></figure></section>'
  body+='<div class="detail-facts wrap">'+''.join('<div><span class="detail-fact-dot" aria-hidden="true"></span>'+txt(v)+'</div>' for v in p['facts'])+'</div>'
  if p.get('stages'):
   body+='<section class="detail-section wrap">'+h(('Technology stages','技术阶段','技術段階','Etapas tecnológicas'))+'<div class="detail-stage-grid">'
-  for i,(name,items) in enumerate(p['stages']):body+='<article><span class="detail-index" aria-hidden="true">0'+str(i+1)+'</span>'+h(name,'h3')+'<ul>'+''.join('<li>'+txt(v)+'</li>' for v in items)+'</ul></article>'
+  for i,(name,items) in enumerate(p['stages']):body+='<article>'+h(name,'h3')+'<ul>'+''.join('<li>'+txt(v)+'</li>' for v in items)+'</ul></article>'
   body+='</div></section>'
  body+='<section class="detail-section wrap">'+h(FEATURES)+'<div class="detail-feature-grid">'
- for i,(name,copy) in enumerate(p['features']):body+='<article><span class="detail-index" aria-hidden="true">'+str(i+1).zfill(2)+'</span>'+h(name,'h3')+para(copy)+'</article>'
+ for i,(name,copy) in enumerate(p['features']):body+='<article>'+h(name,'h3')+para(copy)+'</article>'
  body+='</div></section>'
  if p.get('table_title'):
   body+='<section class="detail-section wrap" id="specifications">'+h(p['table_title'])+'<div class="detail-table-scroll" tabindex="0" role="region" aria-label="Product specifications"><table><caption class="visually-hidden">'+html.escape(title)+' specifications</caption><thead><tr>'+''.join('<th scope="col">'+txt(v)+'</th>' for v in p['headers'])+'</tr></thead><tbody>'

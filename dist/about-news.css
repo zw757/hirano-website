@@ -15,6 +15,8 @@ html:lang(zh) .news-copy p,html:lang(ja) .news-copy p{line-height:1.95}
 @media(max-width:650px){.news-layout{grid-template-columns:1fr;grid-template-rows:auto}.news-featured{grid-column:auto;grid-row:auto}.news-photo{height:240px}.news-copy p{font-size:14px}.news-copy h3{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.news-card{transition:none}}
 /* A compact image beside the replacement partner report. */
-.news-card:not(.news-featured):has(.news-photo)>a{display:grid;grid-template-columns:40% minmax(0,1fr)}
-.news-card:not(.news-featured) .news-photo{height:100%;min-height:180px;object-fit:contain;object-position:center;background:#fff;border-bottom:0;border-right:1px solid #333}
+.news-card:not(.news-featured):has(.news-photo)>a{display:grid;grid-template-columns:36% minmax(0,1fr)}
+.news-card:not(.news-featured) .news-photo{height:100%;min-height:180px;object-fit:cover;object-position:center;background:#181818;border-bottom:0;border-right:1px solid #333}
 @media(max-width:1000px){.news-card:not(.news-featured):has(.news-photo)>a{display:flex}.news-card:not(.news-featured) .news-photo{height:150px;min-height:0;border-right:0;border-bottom:1px solid #333}}
+
+.news-card:last-child .news-photo{object-fit:contain;background:#fff}

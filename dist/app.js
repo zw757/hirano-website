@@ -5,7 +5,7 @@ const products = [
   ['Battery technology','新一代电池技术','Sodium-ion cells, semi-solid batteries and liquid cooling.','钠离子、半固态电池与液冷电池技术。','technology-cutout.webp','NewTechnology.html']
 ];
 const grid = document.querySelector('#productGrid');
-if (grid) grid.innerHTML = products.map(([name,zh,copy,translation,img,link],index) => `<a class="product" href="${link}"><div class="product-heading"><h3 data-zh="${zh}">${name}</h3><span class="product-number" aria-hidden="true">${String(index+1).padStart(2,"0")}</span></div><div class="product-visual"><img class="product-illustration" loading="lazy" alt="" src="assets/illustration-${["lithium","charger","storage","technology"][index]}.svg"><img class="product-photo" loading="lazy" alt="" src="assets/${img}"></div><div class="product-copy"><p data-zh="${translation}">${copy}</p></div></a>`).join('');
+if (grid) grid.innerHTML = products.map(([name,zh,copy,translation,img,link],index) => `<a class="product" href="${link}"><div class="product-heading"><h3 data-zh="${zh}">${name}</h3></div><div class="product-visual"><img class="product-illustration" loading="lazy" alt="" src="assets/illustration-${["lithium","charger","storage","technology"][index]}.svg"><img class="product-photo" loading="lazy" alt="" src="assets/${img}"></div><div class="product-copy"><p data-zh="${translation}">${copy}</p></div></a>`).join('');
 const bilingual = [...document.querySelectorAll('[data-zh]')];
 bilingual.forEach(el => el.dataset.en = el.innerHTML);
 const lang = document.querySelector('#lang');
@@ -22,10 +22,10 @@ function setLanguage(value) {
   bilingual.forEach(el => { el.innerHTML = currentLanguage === "zh" ? el.dataset.zh : translated(el.dataset.copyKey || el.dataset.zh, el.dataset.en); });
   try { localStorage.setItem('hirano-language', currentLanguage); } catch {}
   const labels = {
-    en: ['Search products','Toggle navigation','Language'],
-    zh: ['搜索产品','展开导航','语言'],
-    ja: ['製品を検索','ナビゲーションを開く','言語'],
-    es: ['Buscar productos','Abrir navegación','Idioma']
+    en: ['Search the website','Toggle navigation','Language'],
+    zh: ['搜索全站','展开导航','语言'],
+    ja: ['サイト内検索','ナビゲーションを開く','言語'],
+    es: ['Buscar en el sitio','Abrir navegación','Idioma']
   }[currentLanguage];
   document.querySelector('#searchToggle').setAttribute('aria-label', labels[0]);
   document.querySelector('#menu').setAttribute('aria-label', labels[1]);
@@ -63,17 +63,30 @@ const searchToggle = document.querySelector('#searchToggle');
 const searchInput = document.querySelector('#search');
 const results = document.querySelector('#results');
 function renderResults() {
-  const chinese = document.documentElement.lang === 'zh-CN';
-  const query = searchInput.value.trim().toLowerCase();
+  const query=searchInput.value.trim().toLocaleLowerCase();
+  const words=query.split(/\s+/).filter(Boolean);
   results.replaceChildren();
-  for (const [en, zh, description, translation, , page] of products) {
-    if (![en, zh, description, translation, translated(zh,en), translated(translation,description)].join(' ').toLowerCase().includes(query)) continue;
-    const link = document.createElement('a');
-    link.href = page;
-    link.textContent = translated(zh, en) + '';
-    results.append(link);
+  const entries=window.hiranoSearchIndex || [];
+  const ranked=entries.map(entry=>{
+    const title=entry.title[currentLanguage] || entry.title.en;
+    const copy=entry.text[currentLanguage] || entry.text.en;
+    const all=Object.values(entry.title).concat(Object.values(entry.text)).join(' ').toLocaleLowerCase();
+    const titleMatch=title.toLocaleLowerCase();
+    let score=words.reduce((sum,word)=>sum+(titleMatch.includes(word)?10:0)+(copy.toLocaleLowerCase().includes(word)?2:0),0);
+    if(entry.primary)score-=1;
+    return {entry,title,copy,score,match:words.every(word=>all.includes(word))};
+  }).filter(row=>query?row.match:row.entry.primary).sort((a,b)=>query?b.score-a.score:0).slice(0,query?16:9);
+  for(const {entry,title,copy} of ranked){
+    const link=document.createElement('a');link.href=entry.url;link.className='site-search-result';
+    const heading=document.createElement('span');heading.className='search-result-title';heading.textContent=title;
+    const context=document.createElement('span');context.className='search-result-page';context.textContent=entry.page[currentLanguage] || entry.page.en;
+    const excerpt=document.createElement('span');excerpt.className='search-result-excerpt';
+    const position=words.length?copy.toLocaleLowerCase().indexOf(words[0]):-1;
+    const start=position>65?position-45:0;
+    const snippet=copy.slice(start,start+155);excerpt.textContent=(start?'…':'')+snippet+(copy.length>start+155?'…':'');
+    link.append(context,heading,excerpt);results.append(link);
   }
-  if (!results.children.length) results.textContent = ({zh:'未找到相关产品',ja:'該当する製品が見つかりません',es:'No se encontraron productos'})[currentLanguage] || 'No matching products';
+  if(!ranked.length)results.textContent=({zh:'未找到相关内容，请尝试其他关键词。',ja:'該当する情報が見つかりません。別のキーワードをお試しください。',es:'No se encontraron resultados. Pruebe otra palabra clave.'})[currentLanguage] || 'No results found. Try another keyword.';
 }
 function setSearch(open) {
   searchPanel.hidden = !open;
@@ -198,32 +211,6 @@ if (interestRoot) {
   requestAnimationFrame(()=>{input.value='Industrial batteries';interestDropdown.refresh(input.value);});
  });
 }
-const productCursorMedia = matchMedia('(hover: hover) and (pointer: fine)');
-const productCursor = document.createElement('span');
-productCursor.className = 'product-view-cursor';
-productCursor.setAttribute('aria-hidden','true');
-document.body.append(productCursor);
-function updateProductCursorText() {
- productCursor.textContent = {en:'View more',zh:'了解更多',ja:'詳しく見る',es:'Ver más'}[currentLanguage];
-}
-updateProductCursorText();
-document.addEventListener('hirano:languagechange',updateProductCursorText);
-function hideProductCursor() { productCursor.dataset.visible = 'false'; }
-document.querySelectorAll('.products .product').forEach(card => {
- card.addEventListener('pointermove', event => {
-  if (!productCursorMedia.matches || event.pointerType !== 'mouse') return;
-  productCursor.style.left = event.clientX + 'px';
-  productCursor.style.top = event.clientY + 'px';
-  productCursor.dataset.visible = 'true';
- });
- card.addEventListener('pointerleave',hideProductCursor);
- card.addEventListener('pointercancel',hideProductCursor);
- card.addEventListener('click',hideProductCursor);
-});
-addEventListener('blur',hideProductCursor);
-addEventListener('scroll',hideProductCursor,{passive:true});
-productCursorMedia.addEventListener('change',hideProductCursor);
-
 // One shared underline moves between the active links during page navigation.
 function mountNavIndicator() {
  const primaryNav = document.querySelector('header #nav');

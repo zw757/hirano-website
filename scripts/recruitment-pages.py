@@ -45,3 +45,6 @@ for path in [R/'JoinUs.html',Path('scripts/join-us.py')]:
  path.write_text(s)
 (R/'translations.js').write_text('const translations = '+json.dumps(data,ensure_ascii=False)+';\n')
 print('Created both recruitment pages from the published source content')
+
+# Keep the recruitment content inline on the Join us landing page.
+exec(Path('scripts/integrate-recruitment.py').read_text())

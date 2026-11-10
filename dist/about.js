@@ -6,18 +6,15 @@
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const moveTo=index=>rail.scrollTo({left:items[index].offsetLeft-items[0].offsetLeft,behavior:reduced.matches?'instant':'smooth'});
  items.forEach((item,index)=>item.querySelector('button').addEventListener('click',()=>moveTo(index)));
- let frame=0;
- const update=()=>{
-  frame=0;
-  const first=items[0].offsetLeft;
-  const nearest=items.reduce((best,item,i)=>Math.abs(item.offsetLeft-first-rail.scrollLeft)<Math.abs(items[best].offsetLeft-first-rail.scrollLeft)?i:best,0);
-  items.forEach((item,i)=>{
-   const button=item.querySelector('button');
-   if(i===nearest)button.setAttribute('aria-current','step');
-   else button.removeAttribute('aria-current');
-  });
- };
- rail.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(update);},{passive:true});
+ // Advance once on entry; leave the rail under visitor control afterwards.
+ items.forEach(item=>item.querySelector('button').removeAttribute('aria-current'));
+ const observer=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   rail.scrollTo({left:rail.scrollWidth-rail.clientWidth,behavior:reduced.matches?'instant':'smooth'});
+   observer.disconnect();
+  }
+ },{threshold:0.45});
+ observer.observe(rail);
  rail.addEventListener('keydown',event=>{
   if(event.target!==rail)return;
   const width=items[0].getBoundingClientRect().width;

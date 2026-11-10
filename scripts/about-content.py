@@ -15,7 +15,7 @@ capabilities=[
 (('Charging control','充电控制','充電制御','Control de carga'),('Charging curves adapt to battery status and health.','根据电池状态与健康度调整充电曲线。','電池の状態と健全性に応じて充電曲線を調整。','Curvas de carga adaptadas al estado y la salud de la batería.')),
 (('Discharge management','放电管理','放電管理','Gestión de descarga'),('State-of-charge estimates and load prediction guide power limits.','通过电量估算与负载预测管理放电功率。','充電状態の推定と負荷予測に基づき出力を管理。','Estimaciones de carga y previsión de demanda para gestionar la potencia.')),
 (('System integration','系统协同','システム統合','Integración del sistema'),('The battery, charger, and vehicle are considered together.','统筹电池、充电机与车辆的适配与协同。','バッテリー、充電器、車両を一体で考えます。','Batería, cargador y vehículo evaluados como un conjunto.'))]
-for i,(title,copy) in enumerate(capabilities):overview+='<article><span class="about-capability-number" aria-hidden="true">0'+str(i+1)+'</span><div>'+t(*title,tag='h3')+t(*copy,tag='p')+'</div></article>'
+for i,(title,copy) in enumerate(capabilities):overview+='<article><div>'+t(*title,tag='h3')+t(*copy,tag='p')+'</div></article>'
 overview+='</div></section>'
 # Selected dates and milestones transcribed from the company's published history.png.
 eras=[('2001–2011',[
@@ -36,9 +36,9 @@ eras=[('2001–2011',[
 history='<section class="company-history wrap" id="history"><div class="history-heading">'+t('Company history','发展历程','会社の歩み','Nuestra historia',tag='h2',attrs='id="history-title"')+'<span class="history-range" aria-hidden="true">2001 — 2024</span></div><div class="history-scroll" tabindex="0" role="region" aria-labelledby="history-title"><ol class="history-milestones">'
 for _,events in eras:
  for date,label,title,copy in events:
-  history+='<li><button class="history-date" type="button"'+(' aria-current="step"' if date=='2001-12' else '')+'><time datetime="'+date+'">'+label+'</time></button><span class="history-node" aria-hidden="true"></span><div class="history-event">'+t(*title,tag='h3')+t(*copy,tag='p')+'</div></li>'
+  history+='<li><button class="history-date" type="button"'+'><time datetime="'+date+'">'+label+'</time></button><span class="history-node" aria-hidden="true"></span><div class="history-event">'+t(*title,tag='h3')+t(*copy,tag='p')+'</div></li>'
 history+='</ol></div></section>'
-social='<section class="about-community wrap"><figure><img src="assets/community-support.png" loading="lazy" alt="Community education support gathering"></figure><div>'+t('Supporting education','公益助学','教育への支援','Apoyo a la educación',tag='h2')+t('The Hirano Guilan Foundation, initiated by chairman Wu Kunxiu, supports students from families facing financial hardship. Education and community support are part of Hirano’s wider social commitment.','由董事长吴坤秀先生发起的平野桂兰基金会，持续为困难家庭学生提供助学支持，以实际行动回馈社会。','呉坤秀会長が設立した平野桂蘭基金会は、経済的に困難な家庭の学生を支援。教育と地域社会への貢献に取り組んでいます。','La Fundación Hirano Guilan, impulsada por el presidente Wu Kunxiu, apoya a estudiantes de familias con dificultades económicas como parte del compromiso social de Hirano.',tag='p')+'</div></section>'
+social='<section class="about-community wrap"><figure><img src="assets/community-support.png" loading="lazy" alt="Community education support gathering"></figure><div>'+t('Supporting education','公益助学','教育への支援','Apoyo a la educación',tag='h2')+t('The Hirano Guilan Foundation, initiated by chairman Wu Kunxiu, supports students from families facing financial hardship.','由董事长吴坤秀先生发起的平野桂兰基金会，持续为困难家庭学生提供助学支持。','呉坤秀会長が設立した平野桂蘭基金会は、経済的に困難な家庭の学生を支援しています。','La Fundación Hirano Guilan, impulsada por el presidente Wu Kunxiu, apoya a estudiantes de familias con dificultades económicas.',tag='p')+'</div></section>'
 p=R/'about.html';s=p.read_text()
 for cls in ['about-overview wrap','company-history wrap','about-community wrap']:
  # Only used when this generator is re-run; sections have no nested section elements.

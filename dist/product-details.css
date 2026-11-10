@@ -34,7 +34,7 @@
 .detail-table-scroll tbody tr:hover{background:#ffffff03}
 .detail-stage-grid,.detail-case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .detail-stage-grid article,.detail-case-grid article{position:relative;padding:30px;border:1px solid #333;border-radius:18px;background:#141414}
-.detail-stage-grid article{padding-top:64px}.detail-stage-grid .detail-index{left:30px;top:25px;color:var(--hirano-blue-text)}
+.detail-stage-grid .detail-index{left:30px;top:25px;color:var(--hirano-blue-text)}
 .detail-stage-grid h3{font-size:21px}
 .detail-stage-grid ul{margin:20px 0 0;padding-left:18px;color:#b6b6b6;font-size:15px;line-height:1.7}.detail-stage-grid li+li{margin-top:12px}.detail-stage-grid li::marker{color:var(--hirano-blue)}
 .detail-case-type{color:var(--hirano-blue-text);font-size:14px;line-height:1.5;margin-bottom:22px}
@@ -56,7 +56,7 @@ html:lang(zh) .product-detail p,html:lang(ja) .product-detail p{line-height:1.95
  .detail-intro>p{font-size:16px}.detail-product{min-height:300px}.detail-product img{height:300px;width:92%;padding:28px}
  .detail-facts{grid-template-columns:1fr;gap:14px;padding-block:24px}
  .detail-section h2{margin-bottom:26px}.detail-feature-grid,.detail-stage-grid,.detail-case-grid,.detail-applications{grid-template-columns:1fr;gap:28px}
- .detail-feature-grid h3{font-size:22px}.detail-stage-grid article{padding-top:58px}
+ .detail-feature-grid h3{font-size:22px}
  .detail-table-scroll th,.detail-table-scroll td{padding:16px}.detail-enquiry{padding:26px;margin-block:12px}
  .detail-related-grid{grid-template-columns:1fr;gap:12px}.detail-related-grid>a{flex-direction:row;align-items:center;padding:18px}.detail-related-grid img{width:75px;height:75px}
 }
