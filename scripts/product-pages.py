@@ -65,7 +65,7 @@ for p in P:
  head=head.replace('<link rel="stylesheet" href="components/faq.css">','')
  body='<main class="interior product-detail"><div class="wrap detail-top"><a class="detail-back" href="products.html">'+txt(ALL)+'</a><nav class="product-tabs" aria-label="Product categories">'
  for q in P:body+=f'<a href="{q["file"]}"'+(' aria-current="page"' if p==q else '')+'>'+txt(q['name'])+'</a>'
- body+='</nav></div><section class="detail-hero wrap"><div class="detail-intro">'+h(p['name'],'h1')+para(p['intro'])+'<div class="detail-actions"><a class="company-cta" href="contact.html?product='+p['file'].removesuffix('.html')+'#enquiryForm">'+txt(ASK)+'</a></div></div><figure class="detail-product"><img src="assets/'+p['img']+'" alt="'+html.escape(title)+'" fetchpriority="high"></figure></section>'
+ body+='</nav></div><section class="detail-hero wrap"><div class="detail-intro">'+h(p['name'],'h1')+para(p['intro'])+'<div class="detail-actions"><a class="company-cta" href="contact?product='+p['file'].removesuffix('.html')+'#enquiryForm">'+txt(ASK)+'</a></div></div><figure class="detail-product"><img src="assets/'+p['img']+'" alt="'+html.escape(title)+'" fetchpriority="high"></figure></section>'
  body+='<div class="detail-facts wrap">'+''.join('<div><span class="detail-fact-dot" aria-hidden="true"></span>'+txt(v)+'</div>' for v in p['facts'])+'</div>'
  if p.get('stages'):
   body+='<section class="detail-section wrap">'+h(('Technology stages','技术阶段','技術段階','Etapas tecnológicas'))+'<div class="detail-stage-grid">'
@@ -85,7 +85,7 @@ for p in P:
   body+='</div></section>'
  if p.get('applications'):
   body+='<section class="detail-section detail-applications wrap"><div>'+h(APPLICATIONS)+para(p['application_intro'])+'</div><ul>'+''.join('<li>'+txt(v)+'</li>' for v in p['applications'])+'</ul></section>'
- body+='<section class="detail-enquiry wrap"><div>'+h(CONTACT_TITLE)+para(CONTACT_BODY)+'</div><a class="company-cta" href="contact.html?product='+p['file'].removesuffix('.html')+'#enquiryForm">'+txt(ASK)+'</a></section>'
+ body+='<section class="detail-enquiry wrap"><div>'+h(CONTACT_TITLE)+para(CONTACT_BODY)+'</div><a class="company-cta" href="contact?product='+p['file'].removesuffix('.html')+'#enquiryForm">'+txt(ASK)+'</a></section>'
  body+='<section class="detail-section wrap detail-related">'+h(RELATED)+'<div class="detail-related-grid">'
  for q in P:
   if p==q:continue
