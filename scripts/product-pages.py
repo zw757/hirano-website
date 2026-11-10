@@ -56,7 +56,7 @@ P=[
  (('Validation / demonstration','验证／展示阶段','検証・実証段階','Validación / demostración'),[('Semi-solid batteries','半固态电池','半固体電池','Baterías semisólidas'),('Wireless chargers','无线充电机','ワイヤレス充電器','Cargadores inalámbricos'),('Water-cooled batteries','水冷式电池','水冷式バッテリー','Baterías refrigeradas por agua')])],
  table_title=('Portable sodium-ion battery','小型便携钠电池','小型携帯ナトリウムイオン電池','Batería portátil de ion-sodio'),headers=[('Specification','参数','仕様','Especificación'),('Value','数值','数値','Valor')],rows=[ [('Rated voltage','额定电压','定格電圧','Tensión nominal'),'48 V'],[('Rated capacity','额定容量','定格容量','Capacidad nominal'),'15 Ah'],[('Rated energy','额定电量','定格電力量','Energía nominal'),'720 Wh'],[('Instantaneous discharge','瞬间放电电流','瞬間放電電流','Descarga instantánea'),'350 A · 5 s'],[('Weight','重量','質量','Peso'),'16.5 kg ±1 kg'],[('Protection rating','防护等级','保護等級','Grado de protección'),'IP43']])
 ]
-base=(R/'products.html').read_text();prefix=base[:base.index('<main')];suffix=base[base.index('<footer'):].replace('<script src="components/faq.js"></script>','')
+base=(R/'products.html').read_text();prefix=base[:base.index('<main')];suffix=re.sub(r'<script src="components/faq\.js(?:\?[^"]*)?"></script>','',base[base.index('<footer'):])
 for p in P:
  title=p['name'][0]
  head=re.sub(r'<title>.*?</title>',f'<title>{title} | Hirano</title>',prefix)

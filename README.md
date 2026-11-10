@@ -19,3 +19,7 @@ The four product routes use the original Hirano product pages as their content s
 - http://www.hirano.com.cn/NewTechnology.html
 
 `python3 scripts/product-pages.py` generates the four detail pages and their English, Chinese, Japanese, and Spanish copy. Source placeholders were omitted. The KMC115 battery's inconsistent published voltage/capacity/energy combination was not repeated in the model table. Preserve the original product imagery; technical maturity stages distinguish production, application expansion, and validation. Product cards and search now use the local detail routes. Enquiry links pass a whitelisted product category to the contact form.
+
+### FAQ guidance
+
+Products and Contact FAQs focus on retrofit assessment, charger compatibility, shift planning, environmental requirements, comparable quotations, pilots, and commercial terms. They do not promise a warranty period, sample availability, delivery time, or local service coverage. General compatibility guidance was checked against Toyota's electric forklift FAQ and Hyster's lithium-ion battery/charger FAQ (2026-11-10). `npm run build:faq` versions the bundle in both HTML pages so returning visitors receive updated copy.
