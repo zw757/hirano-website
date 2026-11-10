@@ -226,3 +226,23 @@ function mountNavIndicator() {
 }
 mountNavIndicator();
 document.addEventListener('hirano:languagechange', mountNavIndicator);
+
+const companyImageToggle = document.querySelector('.company-image-toggle');
+if (companyImageToggle) {
+ const updateCompanyImageLabel = () => {
+  const photo = companyImageToggle.getAttribute('aria-pressed') === 'true';
+  const labels = {
+   en: ['Show factory photograph', 'Show factory illustration'],
+   zh: ['查看工厂照片', '查看工厂插画'],
+   ja: ['工場の写真を表示', '工場のイラストを表示'],
+   es: ['Ver fotografía de la fábrica', 'Ver ilustración de la fábrica']
+  };
+  companyImageToggle.setAttribute('aria-label', (labels[currentLanguage] || labels.en)[Number(photo)]);
+ };
+ companyImageToggle.addEventListener('click', () => {
+  companyImageToggle.setAttribute('aria-pressed', String(companyImageToggle.getAttribute('aria-pressed') !== 'true'));
+  updateCompanyImageLabel();
+ });
+ document.addEventListener('hirano:languagechange', updateCompanyImageLabel);
+ updateCompanyImageLabel();
+}
