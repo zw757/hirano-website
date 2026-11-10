@@ -13,7 +13,7 @@ lang.onclick = () => {
   const chinese = document.documentElement.lang === 'en';
   document.documentElement.lang = chinese ? 'zh-CN' : 'en';
   bilingual.forEach(el => el.innerHTML = chinese ? el.dataset.zh : el.dataset.en);
-  lang.innerHTML = chinese ? '中文 <span>/ EN</span>' : 'EN <span>/ 中文</span>';
+  renderResults();
   lang.setAttribute('aria-label', chinese ? 'Switch to English' : 'Switch to Chinese');
 };
 const nav = document.querySelector('#nav');
@@ -37,3 +37,35 @@ function markSection() {
 }
 addEventListener('scroll',markSection,{passive:true});
 markSection();
+
+const searchPanel = document.querySelector('#searchPanel');
+const searchToggle = document.querySelector('#searchToggle');
+const searchInput = document.querySelector('#search');
+const results = document.querySelector('#results');
+function renderResults() {
+  const chinese = document.documentElement.lang === 'zh-CN';
+  const query = searchInput.value.trim().toLowerCase();
+  results.replaceChildren();
+  for (const [en, zh, description, translation, , page] of products) {
+    if (![en, zh, description, translation].join(' ').toLowerCase().includes(query)) continue;
+    const link = document.createElement('a');
+    link.href = 'http://www.hirano.com.cn/' + page;
+    link.textContent = (chinese ? zh : en) + ' ↗';
+    results.append(link);
+  }
+  if (!results.children.length) results.textContent = chinese ? '未找到相关产品' : 'No matching products';
+}
+function setSearch(open) {
+  searchPanel.hidden = !open;
+  searchToggle.setAttribute('aria-expanded', String(open));
+  if (open) { toggleMenu(false); renderResults(); searchInput.focus(); }
+}
+searchToggle.onclick = () => setSearch(searchPanel.hidden);
+searchInput.oninput = renderResults;
+menu.onclick = () => { setSearch(false); toggleMenu(!nav.classList.contains('open')); };
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !searchPanel.hidden) { setSearch(false); searchToggle.focus(); }
+});
+document.addEventListener('click', event => {
+  if (!searchPanel.hidden && !event.target.closest('header')) setSearch(false);
+});
