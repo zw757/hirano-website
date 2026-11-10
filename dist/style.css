@@ -571,3 +571,44 @@ header #nav>a:not([aria-current="page"]):is(:hover,:focus-visible)::before{trans
 .company-cta:focus-visible{outline:2px solid var(--hirano-blue-text);outline-offset:4px}
 .logo-set>a:hover:not(:focus-visible){outline:none;border-color:#464646}
 @media(prefers-reduced-motion:reduce){.company-cta{transition:none}.company-cta:hover,.company-cta:active{transform:none}}
+
+/* Receiving, cell assembly and dispatch repeat as one production cycle. */
+.company-building .factory-rails{stroke:#606c74}
+.company-building .factory-roller{stroke:#3c464d}
+.company-building .factory-crate{fill:#1c2328;stroke:#a2adb4}
+.company-building .factory-tape{stroke:var(--hirano-blue-text)}
+.company-building .factory-workbench{fill:#11191f;stroke:#536672}
+.company-building .factory-cell{fill:#102c3c;stroke:var(--hirano-blue-text);animation:factory-cell 8s ease-in-out infinite}
+.company-building .factory-cell-1{animation-delay:.3s}
+.company-building .factory-cell-2{animation-delay:.6s}
+.company-building .factory-assembly{stroke:var(--hirano-blue-text);animation:factory-assemble 8s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+.company-building .factory-pack{fill:#172b36;stroke:#b6c8d2}
+.company-building .factory-terminal{stroke:var(--hirano-blue-text);stroke-width:2}
+.company-building .factory-pack-panel{fill:#0077c5;stroke:#62c4ff}
+.company-building .factory-incoming{animation:factory-receive 8s linear infinite}
+.company-building .factory-incoming-second{animation-delay:-4s}
+.company-building .factory-outgoing{animation:factory-dispatch 8s linear infinite}
+@keyframes factory-receive{
+ 0%{opacity:0;transform:translate(0,0)}
+ 8%{opacity:1}
+ 36%{opacity:1;transform:translate(69px,-26px)}
+ 42%,100%{opacity:0;transform:translate(77px,-29px)}
+}
+@keyframes factory-cell{
+ 0%,25%,75%,100%{opacity:.2;transform:translateY(-6px)}
+ 40%,65%{opacity:1;transform:translateY(0)}
+}
+@keyframes factory-assemble{
+ 0%,35%,75%,100%{transform:translateY(-5px);opacity:.4}
+ 47%,60%{transform:translateY(5px);opacity:1}
+}
+@keyframes factory-dispatch{
+ 0%,60%{opacity:0;transform:translate(0,0)}
+ 66%{opacity:1;transform:translate(0,0)}
+ 94%{opacity:1;transform:translate(80px,29px)}
+ 100%{opacity:0;transform:translate(96px,35px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .company-building .factory-production *{animation:none}
+ .company-building .factory-incoming-second{display:none}
+}
