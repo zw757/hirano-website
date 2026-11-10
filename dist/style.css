@@ -531,16 +531,16 @@ header #nav>a:not([aria-current="page"]):is(:hover,:focus-visible)::before{trans
 .search-result-excerpt{font-size:14px;color:#b6b6b6;line-height:1.7;max-width:85ch}
 .site-search-result:hover .search-result-title{color:var(--hirano-blue-text)}
 
-/* Show the production hardware first. The drawing is a second view. */
-.products .product .product-visual .product-photo{opacity:1;transform:none;padding:16px}
-.products .product .product-visual .product-illustration{opacity:0;transform:none}
+/* Product drawings are the default; reveal the hardware on hover or keyboard focus. */
+.products .product .product-visual .product-photo{opacity:0;transform:none;padding:16px}
+.products .product .product-visual .product-illustration{opacity:1;transform:none}
 @media(hover:hover) and (pointer:fine){
- .products .product:hover .product-visual .product-photo{opacity:0}
- .products .product:hover .product-visual .product-illustration{opacity:1}
+ .products .product:hover .product-visual .product-photo{opacity:1}
+ .products .product:hover .product-visual .product-illustration{opacity:0}
 }
 .products .product:focus-visible{outline:2px solid var(--hirano-blue-text);outline-offset:3px}
-.products .product:focus-visible .product-visual .product-photo{opacity:0}
-.products .product:focus-visible .product-visual .product-illustration{opacity:1}
+.products .product:focus-visible .product-visual .product-photo{opacity:1}
+.products .product:focus-visible .product-visual .product-illustration{opacity:0}
 
 /* The Shanghai building drawing shares its frame with the original photograph. */
 .company .company-visual{margin:0;min-width:0}
