@@ -331,3 +331,17 @@ html:lang(zh) .faq-section [data-slot="faq-answer"],html:lang(ja) .faq-section [
 @keyframes power-flow{to{stroke-dashoffset:-22}}
 @media(max-width:800px){.technical-layout{grid-template-columns:1fr}.technical-panel>svg{max-height:480px}.technical-panel-head{padding:24px 24px 0}.diagram-controls{padding-inline:24px}.diagram-explanations{padding-inline:24px}.technical-panel-head h3{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.system-power{animation:none}}
+/* Reuse the language selector's menu surface in form dropdowns. */
+.site-dropdown-menu[hidden]{display:none}
+.site-dropdown-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:172px;padding:6px;background:#1b1b1b;border:1px solid #ffffff1c;border-radius:12px;box-shadow:0 16px 40px #0007}
+.site-dropdown-menu>button{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:11px 12px;border:0;border-radius:7px;background:transparent;color:#e6e6e6;text-align:left;font:inherit;font-size:14px;line-height:1.5}
+.site-dropdown-menu>button:hover,.site-dropdown-menu>button:focus-visible{background:#ffffff0c;color:#fff}
+.site-dropdown-menu>button[aria-checked="true"]{background:#4c91ff1c;color:#8bb7ff}
+.site-dropdown-menu>button:focus-visible{outline:2px solid #4c91ff;outline-offset:-2px}
+.form-field{display:grid;gap:9px}.form-field>label{font-size:14px}
+.product-dropdown{position:relative;min-width:0}
+.dropdown-trigger{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid #515151;border-radius:6px;background:#1b1b1b;color:#fff;padding:13px;font:inherit;font-size:14px;line-height:1.5;text-align:left;min-height:49px}
+.dropdown-trigger:hover,.dropdown-trigger[aria-expanded="true"]{border-color:#589aff}
+.dropdown-chevron{flex-shrink:0;transition:transform .18s}
+.dropdown-trigger[aria-expanded="true"] .dropdown-chevron{transform:rotate(180deg)}
+.product-dropdown .site-dropdown-menu{left:0;right:0}

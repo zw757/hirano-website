@@ -33,46 +33,18 @@ function setLanguage(value) {
   const title = document.querySelector('.interior h1') || document.querySelector('.hero-stage h1');
   if (title) document.title = title.textContent.trim().replace(/\s+/g,' ') + ' | Hirano';
   renderResults();
+  languageDropdown.refresh(currentLanguage);
   document.dispatchEvent(new Event('hirano:languagechange'));
 }
-const languageMenu = document.querySelector('#languageMenu');
-const languageOptions = [...languageMenu.querySelectorAll('[data-language]')];
-function closeLanguage(returnFocus = false) {
-  languageMenu.hidden = true;
-  lang.setAttribute('aria-expanded','false');
-  if (returnFocus) lang.focus();
-}
-function openLanguage() {
-  languageMenu.hidden = false;
-  lang.setAttribute('aria-expanded','true');
-  languageOptions.find(option => option.dataset.language === currentLanguage).focus();
-}
-lang.onclick = () => languageMenu.hidden ? openLanguage() : closeLanguage(true);
-lang.addEventListener('keydown', event => {
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); openLanguage(); }
+const languageDropdown = new SiteDropdown({
+ root: document.querySelector('.language-control'),
+ trigger: lang, panel: document.querySelector('#languageMenu'),
+ options: document.querySelectorAll('[data-language]'),
+ label: document.querySelector('#languageLabel'), value: 'en',
+ onSelect: setLanguage
 });
-languageOptions.forEach(option => option.onclick = () => {
-  setLanguage(option.dataset.language);
-  closeLanguage(true);
-});
-languageMenu.addEventListener('keydown', event => {
-  const index = languageOptions.indexOf(document.activeElement);
-  let next = index;
-  if (event.key === 'ArrowDown') next = (index + 1) % languageOptions.length;
-  else if (event.key === 'ArrowUp') next = (index - 1 + languageOptions.length) % languageOptions.length;
-  else if (event.key === 'Home') next = 0;
-  else if (event.key === 'End') next = languageOptions.length - 1;
-  else if (event.key === 'Escape') { event.preventDefault(); closeLanguage(true); return; }
-  else if (event.key === 'Tab') { closeLanguage(); return; }
-  else return;
-  event.preventDefault(); languageOptions[next].focus();
-});
-document.addEventListener('click', event => {
-  if (!event.target.closest('.language-control')) closeLanguage();
-});
-document.querySelector('.language-control').addEventListener('focusout', event => {
-  if (!event.currentTarget.contains(event.relatedTarget)) closeLanguage();
-});
+siteDropdowns.push(languageDropdown);
+function closeLanguage(returnFocus = false) { languageDropdown.close(returnFocus); }
 const nav = document.querySelector('#nav');
 const menu = document.querySelector('#menu');
 function toggleMenu(open) {
@@ -207,3 +179,20 @@ document.querySelectorAll('[data-technical-diagram]').forEach(diagram => {
  });
  select(buttons[0].dataset.selectPart);
 });
+
+const interestRoot = document.querySelector('.product-dropdown');
+if (interestRoot) {
+ const input = document.querySelector('#productInterest');
+ const interestDropdown = new SiteDropdown({
+  root: interestRoot, trigger: document.querySelector('#productInterestTrigger'),
+  panel: document.querySelector('#productInterestMenu'),
+  options: interestRoot.querySelectorAll('[data-value]'),
+  label: document.querySelector('#productInterestLabel'),value:input.value,
+  onSelect: value => { input.value = value; }
+ });
+ siteDropdowns.push(interestDropdown);
+ document.addEventListener('hirano:languagechange',()=>interestDropdown.refresh());
+ document.querySelector('#enquiryForm').addEventListener('reset',()=>{
+  requestAnimationFrame(()=>{input.value='Industrial batteries';interestDropdown.refresh(input.value);});
+ });
+}
