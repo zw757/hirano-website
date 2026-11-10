@@ -200,7 +200,7 @@ function HiranoFaq({ page }: { page: keyof typeof questions }) {
   const [question,answer]=entry[language as keyof typeof entry] || entry.en;
   return {id:page+"-"+i,question,answer};
  });
- return <Faq key={language} items={items} accent={HIRANO_BLUE} avatar={<span className="faq-avatar">H</span>} />;
+ return <Faq key={language} items={items} accent={HIRANO_BLUE} avatar={<img src="assets/hirano-symbol.svg" alt="" width={32} height={32} />} />;
 }
 document.querySelectorAll<HTMLElement>("[data-hirano-faq]").forEach(el=>{
  createRoot(el).render(<HiranoFaq page={el.dataset.hiranoFaq as keyof typeof questions}/>);
