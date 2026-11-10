@@ -92,6 +92,8 @@ for p in P:
   body+='<a href="'+q['file']+'"><img loading="lazy" src="assets/illustration-'+q['illustration']+'.svg" alt="">'+h(q['name'],'h3')+'</a>'
  body+='</div></section></main>'
  (R/p['file']).write_text(head+body+suffix)
+from refine_battery_page import refine
+refine()
 (R/'translations.js').write_text('const translations = '+json.dumps(translations,ensure_ascii=False)+';\n')
 # Product cards and full-page search now use the dedicated local detail routes.
 p=R/'app.js';s=p.read_text().replace('href="http://www.hirano.com.cn/${link}"','href="${link}"').replace("link.href = 'http://www.hirano.com.cn/' + page;","link.href = page;")
