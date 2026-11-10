@@ -551,9 +551,9 @@ header #nav>a:not([aria-current="page"]):is(:hover,:focus-visible)::before{trans
 @media(prefers-reduced-motion:reduce){.company-cta{transition:none}.company-cta:hover,.company-cta:active{transform:none}}
 
 
-/* Shared primary actions use a flat, compact pill with immediate focus feedback. */
+/* Shared primary actions use a flat rectangle with subtly rounded corners. */
 .company-cta,.message-section .company-cta{
- border:1px solid transparent;border-radius:999px;padding:12px 24px;min-height:46px;
+ border:1px solid transparent;border-radius:6px;padding:12px 24px;min-height:46px;
  gap:10px;background:var(--hirano-blue);color:#fff;font-size:15px;font-weight:500;
  line-height:1.35;letter-spacing:0;box-shadow:none;filter:none;transform:none;
  transition:background-color .18s ease,border-color .18s ease;
