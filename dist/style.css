@@ -428,3 +428,29 @@ footer .footer-heat + .footline{margin-top:28px}
   transform:translateY(-8svh);
  }
 }
+/* The group structure uses the same fine-line material as the product diagrams. */
+.org-chart{--org-line:#41494f}
+.org-root{background:#13293c;border:1px solid #589aff;color:#cce1ff;border-radius:14px;font-size:22px;padding:18px 32px}
+.org-branch{background:#141414;border:1px solid #303030;border-radius:20px}
+.org-company{position:relative;background:transparent;border-radius:20px 20px 0 0;padding:26px 26px 12px;min-height:130px}
+.org-category{font-size:12px;color:#8bb7ff;max-width:calc(100% - 44px);margin-bottom:14px}
+.org-company h3{font-size:clamp(23px,1.9vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.035em;padding-right:30px}
+.org-number{position:absolute;right:24px;top:25px;color:#747474;font-size:30px;line-height:1;letter-spacing:-.06em}
+.org-illustration{display:grid;place-items:center;padding:10px 28px 24px}
+.org-illustration img{display:block;width:100%;height:170px;object-fit:contain}
+.org-roles{background:transparent;border:0;border-top:1px solid #353535;border-radius:0;margin:0 26px 26px;padding:22px 0 0;color:#b6b6b6;font-size:14px;line-height:1.65}
+.org-roles li::before{background:#589aff;width:3px;height:3px}
+.org-roles li+li{margin-top:14px}
+@media(max-width:1000px) and (min-width:701px){
+ .org-company{padding:22px 18px 8px;min-height:145px}
+ .org-company h3{font-size:23px;padding-right:10px}
+ .org-number{right:18px;top:22px;font-size:25px}
+ .org-illustration{padding-inline:18px}.org-illustration img{height:140px}
+ .org-roles{margin-inline:18px}
+}
+@media(max-width:700px){
+ .org-company{min-height:0;padding:24px 24px 10px}
+ .org-company h3{font-size:25px}
+ .org-illustration{padding:10px 24px 24px}.org-illustration img{height:160px}
+ .org-roles{margin:0 24px 24px;padding-top:20px}
+}
