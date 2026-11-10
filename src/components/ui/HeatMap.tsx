@@ -27,14 +27,10 @@ import { useEffect, useRef, useState } from "react";
 
 const W = 720;
 const H = 210;
-/* one word, always: its curves and its straight stems both melt well */
-const word = "HIRANO";
-
+// Use the same transparent logo silhouette as the site header.
+const logo = new Image();
+logo.src = new URL("assets/wordmark.png", document.baseURI).href;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-
-/* the word is Helvetica Neue at its bold, the site's own face, so it is
-   already on the page and never fetched */
-const FACE = { family: "Helvetica Neue", weight: 700 };
 
 /* ── or a shape, instead of a word ─────────────────────────
    The heat reads any shape, and the ones that look most liquid
@@ -103,11 +99,11 @@ function drawShape(g: CanvasRenderingContext2D, shape: string, w: number, h: num
 /* the face is on the page already, but may not have arrived by
    the first frame — waited for, or the first word is the fallback */
 async function ensure() {
-  try {
-    await document.fonts?.load(`${FACE.weight} 100px "${FACE.family}"`);
-  } catch {
-    /* drawn in the fallback, which is still a word */
-  }
+  if (logo.complete && logo.naturalWidth) return;
+  await new Promise<void>((resolve, reject) => {
+    logo.addEventListener("load", () => resolve(), { once: true });
+    logo.addEventListener("error", () => reject(new Error("Hirano logo could not load")), { once: true });
+  });
 }
 
 /* the palettes, rim (0) to core (1); below the floor it is the card.
@@ -277,7 +273,7 @@ export function HeatMap({
     g.shadowColor = "transparent";
     g.fillStyle = "#000";
     g.fillRect(0, 0, w, h);
-    const blur = (6 + (clamp(knobs.current.soft, 0, 100) / 100) * 16) * r;
+    const blur = (2 + (clamp(knobs.current.soft, 0, 100) / 100) * 6) * r;
     const off = w * 3;
     g.shadowColor = "#fff";
     g.shadowBlur = blur;
@@ -294,18 +290,13 @@ export function HeatMap({
       g.restore();
       return;
     }
-    /* as large as fits */
-    let size = 150 * r;
-    const f = `"${FACE.family}", system-ui, sans-serif`;
-    g.font = `${FACE.weight} ${size}px ${f}`;
-    const fit = (w * 0.88) / g.measureText(word).width;
-    size = Math.min(size, size * fit);
-    g.font = `${FACE.weight} ${size}px ${f}`;
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    /* twice over, so the thick of a stroke saturates */
-    g.fillText(word, w / 2 - off, h / 2 + size * 0.04);
-    g.fillText(word, w / 2 - off, h / 2 + size * 0.04);
+    // Draw the actual brand mark into the field, preserving its proportions.
+    const logoWidth = w * 0.88;
+    const logoHeight = logoWidth * logo.naturalHeight / logo.naturalWidth;
+    const x = (w - logoWidth) / 2 - off;
+    const y = (h - logoHeight) / 2;
+    g.drawImage(logo, x, y, logoWidth, logoHeight);
+    g.drawImage(logo, x, y, logoWidth, logoHeight);
   };
 
   /* one frame: base, plus heat at the cursor, through the palette */
