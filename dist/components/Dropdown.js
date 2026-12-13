@@ -24,8 +24,11 @@ class SiteDropdown {
    else return;
    event.preventDefault();this.options[next].focus();
   });
-  document.addEventListener('click',event=>{if(!root.contains(event.target))this.close();});
-  root.addEventListener('focusout',event=>{if(!root.contains(event.relatedTarget))this.close();});
+  // Dismiss before the next control's click, without cancelling its tap.
+  document.addEventListener('pointerdown',event=>{if(!root.contains(event.target))this.close();});
+  // Safari can blur a button with no relatedTarget during a touch.
+  // Keep the panel mounted until the option receives its click.
+  root.addEventListener('focusout',event=>{if(event.relatedTarget && !root.contains(event.relatedTarget))this.close();});
   this.refresh();
  }
  optionValue(option){return option.dataset.value ?? option.dataset.language;}

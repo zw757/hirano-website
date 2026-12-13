@@ -51,8 +51,7 @@ function toggleMenu(open) {
   nav.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',String(open));
 }
-menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
-nav.onclick = () => toggleMenu(false);
+nav.addEventListener('click',event=>{if(event.target.closest('a'))toggleMenu(false);});
 document.addEventListener('keydown', event => {
   if(event.key === 'Escape' && nav.classList.contains('open')) { toggleMenu(false); menu.focus(); }
 });
@@ -88,13 +87,13 @@ function renderResults() {
   }
   if(!ranked.length)results.textContent=({zh:'未找到相关内容，请尝试其他关键词。',ja:'該当する情報が見つかりません。別のキーワードをお試しください。',es:'No se encontraron resultados. Pruebe otra palabra clave.'})[currentLanguage] || 'No results found. Try another keyword.';
 }
-function setSearch(open) {
+function setSearch(open, returnFocus = true) {
   searchPanel.hidden = !open;
   searchToggle.setAttribute('aria-expanded', String(open));
   document.body.classList.toggle('search-open',open);
   document.querySelectorAll('body > main, body > section, body > footer, header > .head').forEach(el => el.inert = open);
   if (open) { closeLanguage(); toggleMenu(false); renderResults(); searchInput.focus(); }
-  else searchToggle.focus();
+  else if (returnFocus) searchToggle.focus();
 }
 searchToggle.onclick = () => setSearch(searchPanel.hidden);
 searchInput.oninput = renderResults;
@@ -106,7 +105,16 @@ searchPanel.addEventListener('keydown', event => {
   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 });
-menu.onclick = () => { setSearch(false); toggleMenu(!nav.classList.contains('open')); };
+menu.addEventListener('click', () => {
+  const open = !nav.classList.contains('open');
+  if (!searchPanel.hidden) setSearch(false, false);
+  closeLanguage();
+  toggleMenu(open);
+});
+document.addEventListener('dropdown:open', () => toggleMenu(false));
+document.addEventListener('pointerdown', event => {
+  if (!event.target.closest('header')) toggleMenu(false);
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !searchPanel.hidden) { setSearch(false); searchToggle.focus(); }
 });

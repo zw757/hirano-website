@@ -1,4 +1,4 @@
-.hirano-intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#101010;animation:hirano-intro-exit 1600ms cubic-bezier(.25,1,.5,1) both;contain:layout paint}
+.hirano-intro{pointer-events:none;position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#101010;animation:hirano-intro-exit 1600ms cubic-bezier(.25,1,.5,1) both;contain:layout paint}
 .hirano-intro-brand{position:relative;width:clamp(190px,28vw,380px);animation:hirano-intro-reveal 750ms cubic-bezier(.22,1,.36,1) both}
 .hirano-intro-brand img{display:block;width:100%;height:auto}
 .hirano-intro-brand::after{content:"";position:absolute;left:0;right:0;bottom:-25px;height:2px;background:var(--hirano-blue,#0077C5);transform-origin:left;animation:hirano-intro-energy 1150ms cubic-bezier(.22,1,.36,1) both}
